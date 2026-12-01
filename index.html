@@ -1143,6 +1143,10 @@
 
     <script>
         const CONTACT_EMAIL = 'yao1mqz@gmail.com';
+        // Paste the deployed Google Apps Script web app URL here to have the
+        // form send inquiries automatically, even on GitHub Pages. Leave it
+        // empty to fall back to the local relay or a pre-filled mail draft.
+        const MAIL_ENDPOINT = '';
         const PAGE_TITLES = {
             home: 'HomeStead Remodeling',
             projects: 'Projects | HomeStead Remodeling',
@@ -1267,6 +1271,17 @@
             window.location.href = mailtoLink(values);
         }
 
+        function showFormSuccess(form) {
+            const successMessage = document.getElementById('successMessage');
+            if (!successMessage) return;
+            successMessage.classList.add('show');
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            form.reset();
+            setTimeout(function() {
+                successMessage.classList.remove('show');
+            }, 10000);
+        }
+
         async function handleFormSubmit(e) {
             e.preventDefault();
             const form = e.target;
@@ -1281,31 +1296,37 @@
             if (loadingSpinner) loadingSpinner.style.display = 'block';
 
             try {
-                const response = await fetch('/api/contact', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify(values)
-                });
-                const result = await response.json().catch(function() { return {}; });
-
-                if (response.ok && result.ok) {
-                    if (successMessage) {
-                        successMessage.classList.add('show');
-                        successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                        form.reset();
-                        setTimeout(function() {
-                            successMessage.classList.remove('show');
-                        }, 10000);
-                    }
-                } else if (response.status === 503) {
-                    showFormError(values, 'The email sender is not configured on the server yet.');
-                } else if (response.status === 404 || response.status === 405 || response.status === 501) {
-                    openMailDraft(values);
+                if (MAIL_ENDPOINT) {
+                    // Apps Script web apps do not send CORS headers, so this is
+                    // an opaque, fire-and-forget POST. The message is still
+                    // delivered; the page just cannot read the reply.
+                    await fetch(MAIL_ENDPOINT, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(values)
+                    });
+                    showFormSuccess(form);
                 } else {
-                    showFormError(values, result.error ? String(result.error) : 'Your message could not be sent.');
+                    const response = await fetch('/api/contact', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(values)
+                    });
+                    const result = await response.json().catch(function() { return {}; });
+
+                    if (response.ok && result.ok) {
+                        showFormSuccess(form);
+                    } else if (response.status === 503) {
+                        showFormError(values, 'The email sender is not configured on the server yet.');
+                    } else if (response.status === 404 || response.status === 405 || response.status === 501) {
+                        openMailDraft(values);
+                    } else {
+                        showFormError(values, result.error ? String(result.error) : 'Your message could not be sent.');
+                    }
                 }
             } catch (error) {
                 console.error('Form submission error:', error);

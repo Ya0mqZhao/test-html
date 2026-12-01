@@ -1,30 +1,48 @@
 # Contact form email
 
-The contact form posts to `POST /api/contact` on this project's own server. That server
-sends the message over SMTP directly to **yao1mqz@gmail.com** (or `CONTACT_TO`), with the
-visitor's address in `Reply-To` so a reply goes straight back to them.
+The form supports three delivery paths, checked in this order:
 
-No form service, no third-party endpoint, no signup. The only account involved is the
-mailbox that sends the message.
+1. **`MAIL_ENDPOINT`** in `index.html` — a URL that receives the submission and sends the
+   email. This is what makes automatic sending work on GitHub Pages.
+2. **`POST /api/contact`** on this project's own server (`server.js`) — used when the page is
+   served by the Node process and `MAIL_ENDPOINT` is empty.
+3. **A pre-filled mail draft** — the fallback when neither of the above exists.
 
-## Why this exists
+Every path addresses the message to **yao1mqz@gmail.com** (or `CONTACT_TO`) and puts the
+visitor's address in `Reply-To`, so replying goes straight back to them.
 
-The original page posted to `formspree.io/f/xykzkokp`. That endpoint answers `200 {"ok":true}`,
-so it is still live, but it belongs to a Formspree account: the destination address is
-wherever that account is registered, the `_cc` field was a placeholder (`abc@123.com`), and
-the free plan has a monthly submission cap. Nothing in the repository controls delivery.
+## Option A — Google Apps Script (works on GitHub Pages)
 
-## 1. Pick the sending mailbox
+Runs on the recipient's own Google account. No form service, no hosting bill, no extra signup.
 
-Any mailbox that allows SMTP works. The simplest is a Gmail account:
+1. Sign in as `yao1mqz@gmail.com` and open <https://script.new>.
+2. Replace the starter code with [`apps-script/Code.gs`](apps-script/Code.gs) and save.
+3. **Deploy → New deployment → gear icon → Web app**
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+4. Copy the deployment URL (it ends in `/exec`).
+5. Open the URL in a browser once: it should answer `{"ok":true,...}`.
+6. Put that URL in `index.html`:
 
-1. Turn on 2-Step Verification for the account.
-2. Open <https://myaccount.google.com/apppasswords>.
-3. Create an app password named "HomeStead website" and copy the 16 characters.
+   ```js
+   const MAIL_ENDPOINT = 'https://script.google.com/macros/s/AKfy.../exec';
+   ```
 
-Google shows this password once. Do not put it in the repository, in chat, or in a commit.
+7. Commit and push. Submitting the form now emails the inbox automatically.
 
-## 2. Configure and run
+Notes:
+
+- The page cannot read the reply (Apps Script sends no CORS headers), so a submission is
+  fire-and-forget: the visitor sees the success message once the request leaves the browser.
+  If the deployment URL is wrong, the page still shows success, so test the URL once in a
+  browser before wiring it in.
+- "Anyone" access is required for a public page, which means the URL is public too. The
+  honeypot and Google's consumer quota (100 recipients/day) bound the abuse. Re-deploy to get
+  a fresh URL if it is ever spammed.
+
+## Option B — Node relay (verified delivery)
+
+`server.js` serves the site and sends over SMTP, so the page can confirm the send.
 
 ```bash
 cp .env.example .env      # then edit .env
@@ -32,47 +50,28 @@ npm install
 npm start                 # http://localhost:3000
 ```
 
-`.env` values:
-
 | Variable | Meaning |
 | --- | --- |
 | `CONTACT_TO` | Inbox that receives inquiries. Defaults to `yao1mqz@gmail.com`. |
 | `SMTP_USER` | The sending mailbox. |
-| `SMTP_PASS` | App password for that mailbox. |
+| `SMTP_PASS` | App password for that mailbox (Gmail: <https://myaccount.google.com/apppasswords>). |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` | Default to `smtp.gmail.com` / `465` / `true`. |
 | `MAIL_FROM` | Optional From address. Defaults to `SMTP_USER`. |
 | `PORT` | HTTP port, default `3000`. |
 
-Check the configuration without sending anything:
+Check it without sending:
 
 ```bash
 curl -s localhost:3000/healthz
 # {"ok":true,"mail":true,"recipient":"yao1mqz@gmail.com"}
 ```
 
-If `mail` is `false`, the form returns HTTP 503 and the page offers a pre-filled email link
-instead of pretending the message was delivered.
-
-## 3. Hosting
-
-GitHub Pages only serves static files, so it cannot send mail. The site still works there:
-submitting the form opens a ready-to-send draft to `CONTACT_TO` in the visitor's mail app,
-with their name, address, phone, project type and message already filled in. For automatic
-delivery the folder needs a Node process:
-
-- a small VPS or an always-on home machine (`npm start`, reverse-proxy ports 80/443), or
-- any Node host that sets environment variables (Render, Railway, Fly.io, etc.).
-
-Put the SMTP values in the host's environment settings, never in a committed file.
-
-## Changing the destination
-
-Set `CONTACT_TO` in `.env` (or the host's environment). The footer's public address is
-separate: it is the `mailto:` link inside `index.html`.
+If `mail` is `false`, the form returns HTTP 503 and the page offers a pre-filled draft
+instead of claiming the message was delivered.
 
 ## Testing the relay locally
 
-Point the server at a throwaway SMTP sink and post a message:
+Point it at a throwaway SMTP sink and post a message:
 
 ```bash
 PORT=3111 SMTP_HOST=127.0.0.1 SMTP_PORT=2525 SMTP_SECURE=false \
@@ -83,3 +82,8 @@ curl -s -X POST localhost:3111/api/contact \
   -d '{"name":"Test","email":"visitor@example.com","phone":"555","project":"renovation","message":"Hello"}'
 # {"ok":true}
 ```
+
+## Changing the destination
+
+Set `CONTACT_TO` in `.env` (Option B) or `var CONTACT_TO` in `Code.gs` (Option A). The
+footer's public address is separate: it is the `mailto:` link inside `index.html`.
