@@ -1241,7 +1241,7 @@
             }
         }
 
-        function showFormError(values, message) {
+        function showFormError(values, message, linkText) {
             const box = document.getElementById('errorMessage');
             if (!box) {
                 alert(message);
@@ -1250,10 +1250,21 @@
             box.textContent = message + ' ';
             const link = document.createElement('a');
             link.href = mailtoLink(values);
-            link.textContent = 'Send it as an email instead';
+            link.textContent = linkText || 'Send it as an email instead';
             box.appendChild(link);
             box.classList.add('show');
             box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        /* Static hosting (GitHub Pages) has no /api/contact, so hand the
+           message to the visitor's mail app already addressed to us. */
+        function openMailDraft(values) {
+            showFormError(
+                values,
+                'This copy of the site is hosted without a mail server, so a ready-to-send draft to ' + CONTACT_EMAIL + ' has been opened for you.',
+                'Reopen the draft'
+            );
+            window.location.href = mailtoLink(values);
         }
 
         async function handleFormSubmit(e) {
@@ -1291,12 +1302,14 @@
                     }
                 } else if (response.status === 503) {
                     showFormError(values, 'The email sender is not configured on the server yet.');
+                } else if (response.status === 404 || response.status === 405 || response.status === 501) {
+                    openMailDraft(values);
                 } else {
                     showFormError(values, result.error ? String(result.error) : 'Your message could not be sent.');
                 }
             } catch (error) {
                 console.error('Form submission error:', error);
-                showFormError(values, 'No connection to the mail service.');
+                openMailDraft(values);
             } finally {
                 if (submitText) submitText.style.display = 'block';
                 if (loadingSpinner) loadingSpinner.style.display = 'none';

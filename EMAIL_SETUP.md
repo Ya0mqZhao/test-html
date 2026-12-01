@@ -55,9 +55,10 @@ instead of pretending the message was delivered.
 
 ## 3. Hosting
 
-GitHub Pages only serves static files, so it cannot send mail. The site still works there —
-the form shows the fallback link and the visitor sends from their own mail app — but for
-automatic delivery the folder needs a Node process:
+GitHub Pages only serves static files, so it cannot send mail. The site still works there:
+submitting the form opens a ready-to-send draft to `CONTACT_TO` in the visitor's mail app,
+with their name, address, phone, project type and message already filled in. For automatic
+delivery the folder needs a Node process:
 
 - a small VPS or an always-on home machine (`npm start`, reverse-proxy ports 80/443), or
 - any Node host that sets environment variables (Render, Railway, Fly.io, etc.).
