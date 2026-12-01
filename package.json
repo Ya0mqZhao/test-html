@@ -1,0 +1,17 @@
+{
+  "name": "homestead-remodeling-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HomeStead Remodeling website with a self-hosted contact form mail relay.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.2"
+  }
+}

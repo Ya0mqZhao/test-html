@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HomeStead Remodeling</title>
+    <meta name="description" content="HomeStead Remodeling is a family-owned remodeling and construction company in Tukwila, WA. Residential, commercial, renovation, and electrical work.">
+    <meta name="theme-color" content="#2ecc71">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="HomeStead Remodeling">
+    <meta property="og:description" content="Family-owned remodeling and construction company in Tukwila, WA.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%232ecc71'/%3E%3Cpath d='M22 52 50 26l28 26v26a4 4 0 0 1-4 4H58V62H42v20H26a4 4 0 0 1-4-4Z' fill='%23ffffff'/%3E%3C/svg%3E">
     <style>
         * {
             margin: 0;
@@ -617,6 +623,67 @@
         .text-center {
             text-align: center;
         }
+        .form-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+        .form-error.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        .form-error a {
+            color: #721c24;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .form-alt {
+            margin-top: 20px;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        .form-alt a {
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+        .form-honeypot {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+        .contact-details a {
+            color: inherit;
+            text-decoration: none;
+        }
+        .contact-details a:hover,
+        .contact-details a:focus {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        a:focus-visible,
+        button:focus-visible,
+        .form-control:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.001ms !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -626,12 +693,12 @@
         </div>
         <nav>
             <ul>
-                <li><a onclick="showPage('home')">Home</a></li>
-                <li><a onclick="showPage('projects')">Projects</a></li>
-                <li><a onclick="showPage('contact')">Contact Us</a></li>
+                <li><a href="#home" onclick="showPage('home'); return false;">Home</a></li>
+                <li><a href="#projects" onclick="showPage('projects'); return false;">Projects</a></li>
+                <li><a href="#contact" onclick="showPage('contact'); return false;">Contact Us</a></li>
             </ul>
         </nav>
-        <a class="nav-btn" onclick="showPage('contact')">Contact Us</a>
+        <a class="nav-btn" href="#contact" onclick="showPage('contact'); return false;">Contact Us</a>
     </header>
     <div id="homePage" class="page active">
         <main id="main-content">
@@ -646,12 +713,12 @@
             <section class="section" id="aboutSection">
                 <div class="section-title">
                     <h2>About Us</h2>
-                    <p>Designated in quality</p>
+                    <p>Dedicated to quality</p>
                 </div>
                 <div class="about-content">
                     <div class="about-text">
                         <h3>Our Story</h3>
-                        <p>With several years of experience in the construction industry, HomeStead remodeling has built a reputation for quality, reliability, and innovation.</p>
+                        <p>With several years of experience in the construction industry, HomeStead Remodeling has built a reputation for quality, reliability, and innovation.</p>
                         <p>Our team of skilled professionals combines traditional craftsmanship with modern technology to deliver exceptional results.</p>
                         <p>From residential homes to commercial complexes, every project is approached with dedication to excellence.</p>
                     </div>
@@ -698,7 +765,7 @@
                             ⚡
                         </div>
                         <div class="service-content">
-                            <h3>electrical</h3>
+                            <h3>Electrical</h3>
                             <p>Safe and reliable electrical installation, wiring, and maintenance services.</p>
                         </div>
                     </div>
@@ -724,24 +791,24 @@
                     <h3>Contact Us</h3>
                     <ul class="contact-details">
                         <li><span class="icon">📍</span> 13250 40th Ave S Tukwila WA 98168</li>
-                        <li><span class="icon">📞粤</span> (206) 302-9981</li>
-                        <li><span class="icon">📞普/ENG</span> (206) 294-6585</li>
-                        <li><span class="icon">📞ENG</span> (206) 453-8635 (weekends only)</li>
-                        <li><span class="icon">📧</span> Jianquanzhao1@gmail.com</li>
+                        <li><span class="icon">📞粤</span> <a href="tel:+12063029981">(206) 302-9981</a></li>
+                        <li><span class="icon">📞普/ENG</span> <a href="tel:+12062946585">(206) 294-6585</a></li>
+                        <li><span class="icon">📞ENG</span> <a href="tel:+12064538635">(206) 453-8635</a> (weekends only)</li>
+                        <li><span class="icon">📧</span> <a href="mailto:Jianquanzhao1@gmail.com">Jianquanzhao1@gmail.com</a></li>
                         <li><span class="icon">🕐</span> Mon-Fri: 8:00 AM - 6:00 PM</li>
                     </ul>
                 </div>
                 <div class="quick-links">
                     <h3>Quick Links</h3>
                     <ul>
-                        <li><a onclick="showPage('home')">Home</a></li>
-                        <li><a onclick="showPage('projects')">Projects</a></li>
-                        <li><a onclick="showPage('contact')">Contact</a></li>
+                        <li><a href="#home" onclick="showPage('home'); return false;">Home</a></li>
+                        <li><a href="#projects" onclick="showPage('projects'); return false;">Projects</a></li>
+                        <li><a href="#contact" onclick="showPage('contact'); return false;">Contact</a></li>
                     </ul>
                 </div>
             </div>
             <div class="copyright">
-                <p>&copy; 2025 HomeStead Remodeling. All rights reserved.</p>
+                <p>&copy; <span class="copyright-year">2026</span> HomeStead Remodeling. All rights reserved.</p>
             </div>
         </footer>
     </div>
@@ -756,190 +823,190 @@
             <div class="projects-gallery">
                 <div class="gallery-grid">
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/vv4QwtCq/60aa3bc9d04521b8d339737433a015c7.png">
+                        <img src="https://i.ibb.co/vv4QwtCq/60aa3bc9d04521b8d339737433a015c7.png" alt="HomeStead Remodeling completed project 1" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/RGYkRDjb/36624fe449ebb6c971f0ad5113008452.png">
+                        <img src="https://i.ibb.co/RGYkRDjb/36624fe449ebb6c971f0ad5113008452.png" alt="HomeStead Remodeling completed project 2" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/rDcwctD/6ddf7f1d7a173115cdca5330f693c838.png">
+                        <img src="https://i.ibb.co/rDcwctD/6ddf7f1d7a173115cdca5330f693c838.png" alt="HomeStead Remodeling completed project 3" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/mVQCBWHz/65f8c7b9b62c1fecd83e05b30cd87493.png">
+                        <img src="https://i.ibb.co/mVQCBWHz/65f8c7b9b62c1fecd83e05b30cd87493.png" alt="HomeStead Remodeling completed project 4" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/8nKMbFTn/debc7349749e0bf402fe2d47d89a0810.png">
+                        <img src="https://i.ibb.co/8nKMbFTn/debc7349749e0bf402fe2d47d89a0810.png" alt="HomeStead Remodeling completed project 5" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/8DKXmr8v/2ed19e68e6a9f463700bbd9777c74758.png">
+                        <img src="https://i.ibb.co/8DKXmr8v/2ed19e68e6a9f463700bbd9777c74758.png" alt="HomeStead Remodeling completed project 6" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/qtq1MZg/a97a7d62590b1d86808e2611ff1608c3.png">
+                        <img src="https://i.ibb.co/qtq1MZg/a97a7d62590b1d86808e2611ff1608c3.png" alt="HomeStead Remodeling completed project 7" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/twqpL4d2/953eb6dd9670aff75c41f0d8cb4721d4.png">
+                        <img src="https://i.ibb.co/twqpL4d2/953eb6dd9670aff75c41f0d8cb4721d4.png" alt="HomeStead Remodeling completed project 8" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/5XFDNWGt/48ce8e95664cc361d76994373dd41c33.png">
+                        <img src="https://i.ibb.co/5XFDNWGt/48ce8e95664cc361d76994373dd41c33.png" alt="HomeStead Remodeling completed project 9" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/RGfMCSV0/1eff75c8e954064f76cd06304bb66b7a.png">
+                        <img src="https://i.ibb.co/RGfMCSV0/1eff75c8e954064f76cd06304bb66b7a.png" alt="HomeStead Remodeling completed project 10" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/Cs02pNvZ/90ec3d2bf5eac00da40b3df3f201255a.png">
+                        <img src="https://i.ibb.co/Cs02pNvZ/90ec3d2bf5eac00da40b3df3f201255a.png" alt="HomeStead Remodeling completed project 11" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/Q3PYMg78/40ef0a52539f4e6293db56422eedb987.png">
+                        <img src="https://i.ibb.co/Q3PYMg78/40ef0a52539f4e6293db56422eedb987.png" alt="HomeStead Remodeling completed project 12" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/TB11nbpf/b803f98a79e9e45625b65e74ce78f06b.png">
+                        <img src="https://i.ibb.co/TB11nbpf/b803f98a79e9e45625b65e74ce78f06b.png" alt="HomeStead Remodeling completed project 13" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/nNBJNXs2/f336cd1ea2d94bc978b458b6e6b42ba6.png">
+                        <img src="https://i.ibb.co/nNBJNXs2/f336cd1ea2d94bc978b458b6e6b42ba6.png" alt="HomeStead Remodeling completed project 14" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/k6SJZKPt/278d11dadf13ed2ccb1899428e1a9e65.png">
+                        <img src="https://i.ibb.co/k6SJZKPt/278d11dadf13ed2ccb1899428e1a9e65.png" alt="HomeStead Remodeling completed project 15" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/WNthXmyR/129f7f1fb59b795bccc8c0de9d179ee5.png">
+                        <img src="https://i.ibb.co/WNthXmyR/129f7f1fb59b795bccc8c0de9d179ee5.png" alt="HomeStead Remodeling completed project 16" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/yBYPGXNt/4b5278661a93bab808d2760cbf21dc47.png">
+                        <img src="https://i.ibb.co/yBYPGXNt/4b5278661a93bab808d2760cbf21dc47.png" alt="HomeStead Remodeling completed project 17" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/4wZMn6xw/09bfef6b347c90175367ad015c193374.png">
+                        <img src="https://i.ibb.co/4wZMn6xw/09bfef6b347c90175367ad015c193374.png" alt="HomeStead Remodeling completed project 18" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/7JppD73M/9a29831f144c94c53200d38d75200d71.png">
+                        <img src="https://i.ibb.co/7JppD73M/9a29831f144c94c53200d38d75200d71.png" alt="HomeStead Remodeling completed project 19" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/v6x275NR/3828667263603e8c304252ff5329d3dc.png">
+                        <img src="https://i.ibb.co/v6x275NR/3828667263603e8c304252ff5329d3dc.png" alt="HomeStead Remodeling completed project 20" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/JWyM1jH9/d0a155799f009e1ac79a1108575d2893.png">
+                        <img src="https://i.ibb.co/JWyM1jH9/d0a155799f009e1ac79a1108575d2893.png" alt="HomeStead Remodeling completed project 21" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/FkpndpwL/b81d18ab30fdae4444e4ce6beb869fad.png">
+                        <img src="https://i.ibb.co/FkpndpwL/b81d18ab30fdae4444e4ce6beb869fad.png" alt="HomeStead Remodeling completed project 22" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/FkN3VdR4/b8d6edd4d76823870ab117918bdb8702.png">
+                        <img src="https://i.ibb.co/FkN3VdR4/b8d6edd4d76823870ab117918bdb8702.png" alt="HomeStead Remodeling completed project 23" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/mVSVMtSZ/4728c2ea2e70cb3a1a344c123820260d.png">
+                        <img src="https://i.ibb.co/mVSVMtSZ/4728c2ea2e70cb3a1a344c123820260d.png" alt="HomeStead Remodeling completed project 24" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/KcKPnzgc/d68a5e88298702b099adf9131a584be8.png">
+                        <img src="https://i.ibb.co/KcKPnzgc/d68a5e88298702b099adf9131a584be8.png" alt="HomeStead Remodeling completed project 25" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/gM3vm9XM/de62750986ffe450c7e71a221e5d72ab.png">
+                        <img src="https://i.ibb.co/gM3vm9XM/de62750986ffe450c7e71a221e5d72ab.png" alt="HomeStead Remodeling completed project 26" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/xt4vv9fY/6aba72634b2fb4fc6ebf3f90891273d0.png">
+                        <img src="https://i.ibb.co/xt4vv9fY/6aba72634b2fb4fc6ebf3f90891273d0.png" alt="HomeStead Remodeling completed project 27" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/7Nr3tZhT/853606378302ad22a43d66d6ca6bfde5.png">
+                        <img src="https://i.ibb.co/7Nr3tZhT/853606378302ad22a43d66d6ca6bfde5.png" alt="HomeStead Remodeling completed project 28" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/Cp1ms7Mk/df02dd7a25e7571a55b040c213e2df95.png">
+                        <img src="https://i.ibb.co/Cp1ms7Mk/df02dd7a25e7571a55b040c213e2df95.png" alt="HomeStead Remodeling completed project 29" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/Y7RqSV7n/6125bd03fae567a8c763a1a3ffdbd38e.png">
+                        <img src="https://i.ibb.co/Y7RqSV7n/6125bd03fae567a8c763a1a3ffdbd38e.png" alt="HomeStead Remodeling completed project 30" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/rGz4QCgd/ccf1b67786b1ae24a6cb9be5ffb01175.png">
+                        <img src="https://i.ibb.co/rGz4QCgd/ccf1b67786b1ae24a6cb9be5ffb01175.png" alt="HomeStead Remodeling completed project 31" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/SwGKcpvv/8d445f4a90a6bc231656f2505dda45ee.png">
+                        <img src="https://i.ibb.co/SwGKcpvv/8d445f4a90a6bc231656f2505dda45ee.png" alt="HomeStead Remodeling completed project 32" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/nq64FnDk/f091085a7073cc484b075f292f463758.png">
+                        <img src="https://i.ibb.co/nq64FnDk/f091085a7073cc484b075f292f463758.png" alt="HomeStead Remodeling completed project 33" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/Z11n23qh/0dc0447d8fc1a2de0c67a334fe9b011d.png">
+                        <img src="https://i.ibb.co/Z11n23qh/0dc0447d8fc1a2de0c67a334fe9b011d.png" alt="HomeStead Remodeling completed project 34" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/9Hp5NZSz/f1518d9af9d49e456cc3e6676ea17e0e.png">
+                        <img src="https://i.ibb.co/9Hp5NZSz/f1518d9af9d49e456cc3e6676ea17e0e.png" alt="HomeStead Remodeling completed project 35" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/G48x7540/a1aef65ee0f8d32ebfb1bd2de67b240c.png">
+                        <img src="https://i.ibb.co/G48x7540/a1aef65ee0f8d32ebfb1bd2de67b240c.png" alt="HomeStead Remodeling completed project 36" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/0yr4hqtM/243077e32dbe16120f74b81d19901ab2.png">
+                        <img src="https://i.ibb.co/0yr4hqtM/243077e32dbe16120f74b81d19901ab2.png" alt="HomeStead Remodeling completed project 37" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/v6XYYvfk/40bdc71e4c93e18aa7bc2bf11909b77a.png">
+                        <img src="https://i.ibb.co/v6XYYvfk/40bdc71e4c93e18aa7bc2bf11909b77a.png" alt="HomeStead Remodeling completed project 38" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/twj05Wv3/e52a1b2d0498d91f48f0a7be08b2bc8a.png">
+                        <img src="https://i.ibb.co/twj05Wv3/e52a1b2d0498d91f48f0a7be08b2bc8a.png" alt="HomeStead Remodeling completed project 39" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/qL9W57mc/14e9b7e07a48d382d84842ff897b1574.png">
+                        <img src="https://i.ibb.co/qL9W57mc/14e9b7e07a48d382d84842ff897b1574.png" alt="HomeStead Remodeling completed project 40" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/rKBsP6sj/4958e9bf35f1d4698217624b42f161e3.png">
+                        <img src="https://i.ibb.co/rKBsP6sj/4958e9bf35f1d4698217624b42f161e3.png" alt="HomeStead Remodeling completed project 41" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/3YRhDFFb/a469cb7b652f8f495d87c3f6991e58af.png">
+                        <img src="https://i.ibb.co/3YRhDFFb/a469cb7b652f8f495d87c3f6991e58af.png" alt="HomeStead Remodeling completed project 42" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/Xk6GZns4/3ed45d8a4ef9362376f501b309cf3cc7.png">
+                        <img src="https://i.ibb.co/Xk6GZns4/3ed45d8a4ef9362376f501b309cf3cc7.png" alt="HomeStead Remodeling completed project 43" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/SXyFF94B/34269461e6b0dc2d5b941fa95674076b.png">
+                        <img src="https://i.ibb.co/SXyFF94B/34269461e6b0dc2d5b941fa95674076b.png" alt="HomeStead Remodeling completed project 44" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/6RnZn0g0/3c46e00a4202484224f99b17301ca8dc.png">
+                        <img src="https://i.ibb.co/6RnZn0g0/3c46e00a4202484224f99b17301ca8dc.png" alt="HomeStead Remodeling completed project 45" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/k64YHjFS/3f0862f8ebe3c6e6d0cb718d4ba96c88.png">
+                        <img src="https://i.ibb.co/k64YHjFS/3f0862f8ebe3c6e6d0cb718d4ba96c88.png" alt="HomeStead Remodeling completed project 46" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/j9v0mF9X/d4aaff5f1ed9610c26b30056ac4ede43.png">
+                        <img src="https://i.ibb.co/j9v0mF9X/d4aaff5f1ed9610c26b30056ac4ede43.png" alt="HomeStead Remodeling completed project 47" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/Tx57H9qD/114c9990a1931692d8a39043961a232d.png">
+                        <img src="https://i.ibb.co/Tx57H9qD/114c9990a1931692d8a39043961a232d.png" alt="HomeStead Remodeling completed project 48" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/v6Zg0WwP/236364863452f4ab450f088456226bc7.png">
+                        <img src="https://i.ibb.co/v6Zg0WwP/236364863452f4ab450f088456226bc7.png" alt="HomeStead Remodeling completed project 49" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/JjbbF8HN/37250d5d315ad9d74f34b8c962cb984b.png">
+                        <img src="https://i.ibb.co/JjbbF8HN/37250d5d315ad9d74f34b8c962cb984b.png" alt="HomeStead Remodeling completed project 50" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/KxSqgvXT/3fc14bd9631c18d0fd49ba06eeecafc1.png">
+                        <img src="https://i.ibb.co/KxSqgvXT/3fc14bd9631c18d0fd49ba06eeecafc1.png" alt="HomeStead Remodeling completed project 51" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/vxVDDxvP/268eed1d81d6b956e8db2a73babd9e59.png">
+                        <img src="https://i.ibb.co/vxVDDxvP/268eed1d81d6b956e8db2a73babd9e59.png" alt="HomeStead Remodeling completed project 52" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/yFWntnRD/4be4e01f51eee450f4779c86de8e58d8.png">
+                        <img src="https://i.ibb.co/yFWntnRD/4be4e01f51eee450f4779c86de8e58d8.png" alt="HomeStead Remodeling completed project 53" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/W4fVJ58K/3b0168cf3a35ccd4d27098dad75fde68.png">
+                        <img src="https://i.ibb.co/W4fVJ58K/3b0168cf3a35ccd4d27098dad75fde68.png" alt="HomeStead Remodeling completed project 54" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/LXYDM9hR/f38847dc6b428e1ac3b36f7aefd37087.png">
+                        <img src="https://i.ibb.co/LXYDM9hR/f38847dc6b428e1ac3b36f7aefd37087.png" alt="HomeStead Remodeling completed project 55" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/Dg8MXVps/8ece8a07187ab8f5afc88b8dc6e3e18c.png">
+                        <img src="https://i.ibb.co/Dg8MXVps/8ece8a07187ab8f5afc88b8dc6e3e18c.png" alt="HomeStead Remodeling completed project 56" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/CKZjNmqD/b55e99430efdaff2b210464d6a625f01.png">
+                        <img src="https://i.ibb.co/CKZjNmqD/b55e99430efdaff2b210464d6a625f01.png" alt="HomeStead Remodeling completed project 57" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/kskcHJJH/047b4a8de895edb0b440d98516d7c546.png">
+                        <img src="https://i.ibb.co/kskcHJJH/047b4a8de895edb0b440d98516d7c546.png" alt="HomeStead Remodeling completed project 58" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/Q3BMtTyd/6f0d98881470fa627a39dec42a7b3da4.png">
+                        <img src="https://i.ibb.co/Q3BMtTyd/6f0d98881470fa627a39dec42a7b3da4.png" alt="HomeStead Remodeling completed project 59" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/N62DVC8P/7a40ca7b0a529a3fa7d310831cb76fd7.png">
+                        <img src="https://i.ibb.co/N62DVC8P/7a40ca7b0a529a3fa7d310831cb76fd7.png" alt="HomeStead Remodeling completed project 60" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/My61147m/12e354699d4a02d62297c5090f237d00.png">
+                        <img src="https://i.ibb.co/My61147m/12e354699d4a02d62297c5090f237d00.png" alt="HomeStead Remodeling completed project 61" loading="lazy" decoding="async">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://i.ibb.co/S7N25C7j/03c172624d2e01825c33e8ed6e008511.png">
+                        <img src="https://i.ibb.co/S7N25C7j/03c172624d2e01825c33e8ed6e008511.png" alt="HomeStead Remodeling completed project 62" loading="lazy" decoding="async">
                     </div>
                 </div>
             </div>
@@ -963,24 +1030,24 @@
                     <h3>Contact Us</h3>
                     <ul class="contact-details">
                         <li><span class="icon">📍</span> 13250 40th Ave S Tukwila WA 98168</li>
-                        <li><span class="icon">📞粤</span> (206) 302-9981</li>
-                        <li><span class="icon">📞普/ENG</span> (206) 294-6585</li>
-                        <li><span class="icon">📞ENG</span> (206) 453-8635 (weekends only)</li>
-                        <li><span class="icon">📧</span> Jianquanzhao1@gmail.com</li>
+                        <li><span class="icon">📞粤</span> <a href="tel:+12063029981">(206) 302-9981</a></li>
+                        <li><span class="icon">📞普/ENG</span> <a href="tel:+12062946585">(206) 294-6585</a></li>
+                        <li><span class="icon">📞ENG</span> <a href="tel:+12064538635">(206) 453-8635</a> (weekends only)</li>
+                        <li><span class="icon">📧</span> <a href="mailto:Jianquanzhao1@gmail.com">Jianquanzhao1@gmail.com</a></li>
                         <li><span class="icon">🕐</span> Mon-Fri: 8:00 AM - 6:00 PM</li>
                     </ul>
                 </div>
                 <div class="quick-links">
                     <h3>Quick Links</h3>
                     <ul>
-                        <li><a onclick="showPage('home')">Home</a></li>
-                        <li><a onclick="showPage('projects')">Projects</a></li>
-                        <li><a onclick="showPage('contact')">Contact</a></li>
+                        <li><a href="#home" onclick="showPage('home'); return false;">Home</a></li>
+                        <li><a href="#projects" onclick="showPage('projects'); return false;">Projects</a></li>
+                        <li><a href="#contact" onclick="showPage('contact'); return false;">Contact</a></li>
                     </ul>
                 </div>
             </div>
             <div class="copyright">
-                <p>&copy; 2025 HomeStead Remodeling. All rights reserved.</p>
+                <p>&copy; <span class="copyright-year">2026</span> HomeStead Remodeling. All rights reserved.</p>
             </div>
         </footer>
     </div>
@@ -993,25 +1060,27 @@
             <div class="contact-container">
                 <div class="contact-form">
                     <h3>Send us a message</h3>
-                    <div class="form-success" id="successMessage">
+                    <div class="form-success" id="successMessage" role="status" aria-live="polite">
                         <h4>Message Sent Successfully!</h4>
                         <p>Thank you for contacting us. We'll respond as soon as possible.</p>
                     </div>
-                    <form action="https://formspree.io/f/xykzkokp" method="POST" id="contactForm">
-                        <input type="hidden" name="_subject" value="New Contact Form Submission from Construction Website">
-                        <input type="hidden" name="_replyto" id="replytoInput">
-                        <input type="hidden" name="_cc" value="abc@123.com">
+                    <div class="form-error" id="errorMessage" role="alert" aria-live="assertive"></div>
+                    <form action="/api/contact" method="POST" id="contactForm">
+                        <div class="form-honeypot" aria-hidden="true">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+                        </div>
                         <div class="form-group">
                             <label for="name">Full Name *</label>
-                            <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" autocomplete="name" maxlength="100" required>
                         </div>
                         <div class="form-group">
                             <label for="email">Email Address *</label>
-                            <input type="email" id="email" name="email" class="form-control" placeholder="your.email@example.com" required>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="your.email@example.com" autocomplete="email" maxlength="254" required>
                         </div>
                         <div class="form-group">
                             <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="(123) 456-7890">
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="(123) 456-7890" autocomplete="tel" maxlength="30">
                         </div>
                         <div class="form-group">
                             <label for="project">Project Type *</label>
@@ -1020,21 +1089,20 @@
                                 <option value="residential">Residential Construction</option>
                                 <option value="commercial">Commercial Building</option>
                                 <option value="renovation">Renovation Project</option>
-                                <option value="Electric">Elextrical</option>
+                                <option value="electric">Electrical</option>
                                 <option value="other">Other</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label for="message">Your Message *</label>
-                            <textarea id="message" name="message" class="form-control" placeholder="Tell us about your project..." required></textarea>
+                            <textarea id="message" name="message" class="form-control" placeholder="Tell us about your project..." maxlength="5000" required></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary" style="width: 100%;">
                             <span id="submitText">Send Message</span>
-                            <div id="loadingSpinner" style="display: none;">
-                                Sending...
-                            </div>
+                            <span id="loadingSpinner" style="display: none;">Sending...</span>
                         </button>
                     </form>
+                    <p class="form-alt">Prefer email? Write to <a href="mailto:yao1mqz@gmail.com">yao1mqz@gmail.com</a></p>
                 </div>
             </div>
         </section>
@@ -1044,36 +1112,43 @@
                     <div class="footer-logo">
                         <img src="https://i.ibb.co/y1FLsx6/image-removebg-preview.png" alt="Logo" class="footer-logo-image" id="footerLogo3">
                     </div>
-                    <p class="footer-about">Quality construction services for residential, commercial, and industrial projects with over 15 years of experience.</p>
+                    <p class="footer-about">Quality construction services for residential, commercial, and industrial projects with several years of experience.</p>
                 </div>
                 <div class="contact-info">
                     <h3>Contact Us</h3>
                     <ul class="contact-details">
                         <li><span class="icon">📍</span> 13250 40th Ave S Tukwila WA 98168</li>
-                        <li><span class="icon">📞粤</span> (206) 302-9981</li>
-                        <li><span class="icon">📞普/ENG</span> (206) 294-6585</li>
-                        <li><span class="icon">📞ENG</span> (206) 453-8635 (weekends only)</li>
-                        <li><span class="icon">📧</span> Jianquanzhao1@gmail.com</li>
+                        <li><span class="icon">📞粤</span> <a href="tel:+12063029981">(206) 302-9981</a></li>
+                        <li><span class="icon">📞普/ENG</span> <a href="tel:+12062946585">(206) 294-6585</a></li>
+                        <li><span class="icon">📞ENG</span> <a href="tel:+12064538635">(206) 453-8635</a> (weekends only)</li>
+                        <li><span class="icon">📧</span> <a href="mailto:Jianquanzhao1@gmail.com">Jianquanzhao1@gmail.com</a></li>
                         <li><span class="icon">🕐</span> Mon-Fri: 8:00 AM - 6:00 PM</li>
                     </ul>
                 </div>
                 <div class="quick-links">
                     <h3>Quick Links</h3>
                     <ul>
-                        <li><a onclick="showPage('home')">Home</a></li>
-                        <li><a onclick="showPage('projects')">Projects</a></li>
-                        <li><a onclick="showPage('contact')">Contact</a></li>
+                        <li><a href="#home" onclick="showPage('home'); return false;">Home</a></li>
+                        <li><a href="#projects" onclick="showPage('projects'); return false;">Projects</a></li>
+                        <li><a href="#contact" onclick="showPage('contact'); return false;">Contact</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="copyright">
-                <p>&copy; 2025 HomeStead Remodeling. All rights reserved.</p>
+                <p>&copy; <span class="copyright-year">2026</span> HomeStead Remodeling. All rights reserved.</p>
             </div>
         </footer>
     </div>
 
     <script>
+        const CONTACT_EMAIL = 'yao1mqz@gmail.com';
+        const PAGE_TITLES = {
+            home: 'HomeStead Remodeling',
+            projects: 'Projects | HomeStead Remodeling',
+            contact: 'Contact Us | HomeStead Remodeling'
+        };
+
         function showPage(pageId) {
             document.querySelectorAll('.page').forEach(page => {
                 page.classList.remove('active');
@@ -1087,10 +1162,34 @@
             if (pageId === 'projects') {
                 setTimeout(initGalleryImages, 300);
             }
+            if (PAGE_TITLES[pageId]) {
+                document.title = PAGE_TITLES[pageId];
+            }
+            if (window.location.hash !== '#' + pageId) {
+                try {
+                    history.replaceState(null, '', '#' + pageId);
+                } catch (error) {
+                    /* ignore: file:// and some embedded contexts block history updates */
+                }
+            }
         }
+
         document.addEventListener('DOMContentLoaded', function() {
             setupEventListeners();
             initAnimations();
+            document.querySelectorAll('.copyright-year').forEach(function(el) {
+                el.textContent = new Date().getFullYear();
+            });
+            const initialPage = (window.location.hash || '').replace('#', '');
+            if (PAGE_TITLES[initialPage]) {
+                showPage(initialPage);
+            }
+            window.addEventListener('hashchange', function() {
+                const pageId = (window.location.hash || '').replace('#', '');
+                if (PAGE_TITLES[pageId]) {
+                    showPage(pageId);
+                }
+            });
             if (document.getElementById('projectsPage').classList.contains('active')) {
                 setTimeout(initGalleryImages, 300);
             }
@@ -1101,77 +1200,109 @@
             if (contactForm) {
                 contactForm.addEventListener('submit', handleFormSubmit);
             }
-            const emailInput = document.getElementById('email');
-            if (emailInput) {
-                emailInput.addEventListener('input', function() {
-                    const replytoInput = document.getElementById('replytoInput');
-                    if (replytoInput) {
-                        replytoInput.value = this.value;
-                    }
-                });
-            }
-            window.addEventListener('scroll', checkScroll);
+            window.addEventListener('scroll', checkScroll, { passive: true });
         }
+
         function initGalleryImages() {
-            const images = document.querySelectorAll('.gallery-item img');
-            images.forEach(img => {
-                if (img.complete) {
-                    console.log(`Image loaded: ${img.naturalWidth} x ${img.naturalHeight}`);
-                } else {
-                    img.onload = function() {
-                        console.log(`Image loaded: ${this.naturalWidth} x ${this.naturalHeight}`);
-                    };
-                    img.onerror = function() {
-                        console.error('Failed to load image:', this.src);
-                    };
-                }
+            document.querySelectorAll('.gallery-item img').forEach(function(img) {
+                img.loading = 'lazy';
             });
         }
+
+        function readFormValues() {
+            const form = document.getElementById('contactForm');
+            const values = {};
+            if (!form) return values;
+            new FormData(form).forEach(function(value, key) {
+                values[key] = typeof value === 'string' ? value : '';
+            });
+            return values;
+        }
+
+        function mailtoLink(values) {
+            const project = values.project ? values.project : 'General';
+            const subject = 'Website inquiry: ' + project;
+            const body = [
+                'Name: ' + (values.name || ''),
+                'Email: ' + (values.email || ''),
+                'Phone: ' + (values.phone || ''),
+                'Project type: ' + (values.project || ''),
+                '',
+                values.message || ''
+            ].join('\n');
+            return 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        }
+
+        function hideFormError() {
+            const box = document.getElementById('errorMessage');
+            if (box) {
+                box.classList.remove('show');
+                box.textContent = '';
+            }
+        }
+
+        function showFormError(values, message) {
+            const box = document.getElementById('errorMessage');
+            if (!box) {
+                alert(message);
+                return;
+            }
+            box.textContent = message + ' ';
+            const link = document.createElement('a');
+            link.href = mailtoLink(values);
+            link.textContent = 'Send it as an email instead';
+            box.appendChild(link);
+            box.classList.add('show');
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
         async function handleFormSubmit(e) {
             e.preventDefault();
-            const email = document.getElementById('email').value;
-            const replytoInput = document.getElementById('replytoInput');
-            if (replytoInput) {
-                replytoInput.value = email;
-            }
+            const form = e.target;
+            const values = readFormValues();
             const submitText = document.getElementById('submitText');
             const loadingSpinner = document.getElementById('loadingSpinner');
+            const successMessage = document.getElementById('successMessage');
+
+            hideFormError();
+            if (successMessage) successMessage.classList.remove('show');
             if (submitText) submitText.style.display = 'none';
             if (loadingSpinner) loadingSpinner.style.display = 'block';
-            const form = e.target;
-            const formData = new FormData(form);
+
             try {
-                const response = await fetch(form.action, {
+                const response = await fetch('/api/contact', {
                     method: 'POST',
-                    body: formData,
                     headers: {
+                        'Content-Type': 'application/json',
                         'Accept': 'application/json'
-                    }
+                    },
+                    body: JSON.stringify(values)
                 });
-                if (response.ok) {
-                    const successMessage = document.getElementById('successMessage');
+                const result = await response.json().catch(function() { return {}; });
+
+                if (response.ok && result.ok) {
                     if (successMessage) {
                         successMessage.classList.add('show');
-                        successMessage.scrollIntoView({ 
-                            behavior: 'smooth', 
-                            block: 'nearest' 
-                        });
+                        successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                         form.reset();
-                        setTimeout(() => {
+                        setTimeout(function() {
                             successMessage.classList.remove('show');
                         }, 10000);
                     }
+                } else if (response.status === 503) {
+                    showFormError(values, 'The email sender is not configured on the server yet.');
                 } else {
-                    alert('There was an error submitting your message. Please try again or email us directly at Jianquanzhao1@gmail.com');
+                    showFormError(values, result.error ? String(result.error) : 'Your message could not be sent.');
                 }
             } catch (error) {
-                alert('Network error. Please check your connection and try again, or email us directly at Jianquanzhao1@gmail.com');
                 console.error('Form submission error:', error);
+                showFormError(values, 'No connection to the mail service.');
             } finally {
                 if (submitText) submitText.style.display = 'block';
                 if (loadingSpinner) loadingSpinner.style.display = 'none';
             }
         }
+
         function initAnimations() {
             checkScroll();
         }
@@ -1180,24 +1311,25 @@
             const aboutText = document.querySelector('.about-text');
             const aboutImage = document.querySelector('.about-image');
             const serviceCards = document.querySelectorAll('.service-card');
-            
+
             if (aboutText && isElementInViewport(aboutText)) {
                 aboutText.classList.add('animated');
             }
             if (aboutImage && isElementInViewport(aboutImage)) {
                 aboutImage.classList.add('animated');
             }
-            serviceCards.forEach((card, index) => {
+            serviceCards.forEach(function(card, index) {
                 if (isElementInViewport(card)) {
-                    setTimeout(() => {
+                    setTimeout(function() {
                         card.classList.add('animated');
                     }, index * 200);
                 }
             });
         }
+
         function isElementInViewport(el) {
             if (!el) return false;
-            
+
             const rect = el.getBoundingClientRect();
             return (
                 rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.8 &&
