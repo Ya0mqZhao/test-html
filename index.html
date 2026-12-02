@@ -7,6 +7,9 @@
     <title>HomeStead Remodeling</title>
     <meta name="description" content="HomeStead Remodeling is a family-owned remodeling and construction company in Tukwila, WA. Residential, commercial, renovation, and electrical work.">
     <meta name="theme-color" content="#2ecc71">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
     <meta property="og:type" content="website">
     <meta property="og:title" content="HomeStead Remodeling">
     <meta property="og:description" content="Family-owned remodeling and construction company in Tukwila, WA.">
@@ -120,7 +123,7 @@
         }
         .hero {
             height: 100vh;
-            background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.9)), url('images/hero.jpg');
+            background: var(--dark);
             background-size: cover;
             background-position: center;
             display: flex;
@@ -845,6 +848,499 @@
             }
         }
     </style>
+    <style>
+        /* Construction pass: display type, blueprint texture, service cards,
+           process strip, shrinking header and the phone-only call bar. */
+        :root {
+            --font-display: 'Barlow Condensed', 'Segoe UI', Tahoma, sans-serif;
+        }
+        h1, h2, h3, .btn, .nav-btn, .step-num {
+            font-family: var(--font-display);
+        }
+        h1, h2, h3 {
+            letter-spacing: 0.01em;
+        }
+        .hero {
+            position: relative;
+            height: auto;
+            min-height: 80vh;
+            padding: 60px 5%;
+            text-align: left;
+        }
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 56px;
+            align-items: center;
+        }
+        .hero-content {
+            max-width: 620px;
+        }
+        .hero-photo {
+            position: relative;
+            margin: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.42);
+        }
+        .hero-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .hero-photo figcaption {
+            padding: 14px 20px;
+            background: rgba(10, 25, 47, 0.94);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .scroll-cue {
+            display: none;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(26, 58, 95, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26, 58, 95, 0.07) 1px, transparent 1px);
+            background-size: 72px 72px;
+            -webkit-mask-image: radial-gradient(ellipse at 50% 58%, #000 12%, transparent 76%);
+            mask-image: radial-gradient(ellipse at 50% 58%, #000 12%, transparent 76%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 18px;
+        }
+        .hero-eyebrow::before {
+            content: '';
+            width: 42px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.02;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #3d4f63;
+            opacity: 1;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: flex-start;
+        }
+        .hero h1,
+        .hero p {
+            color: #fff;
+        }
+        .hero-eyebrow {
+            color: var(--primary);
+        }
+        .hero-eyebrow::before {
+            background-color: var(--primary);
+        }
+        .btn-ghost {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        .btn-ghost:hover {
+            background: #fff;
+            color: var(--secondary);
+            border-color: #fff;
+        }
+        .hero-actions .btn {
+            padding: 15px 32px;
+        }
+        .btn,
+        .nav-btn {
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 1.02rem;
+            font-weight: 600;
+        }
+        .btn-ghost {
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .btn-ghost:hover {
+            background: #fff;
+            color: var(--secondary);
+            border-color: #fff;
+            transform: translateY(-2px);
+        }
+        .scroll-cue {
+            position: absolute;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.75rem;
+            color: rgba(26, 58, 95, 0.62);
+            text-decoration: none;
+        }
+        .scroll-cue:hover {
+            color: var(--primary);
+        }
+        .scroll-cue span {
+            width: 1px;
+            height: 44px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+            animation: cueDrop 2.2s ease-in-out infinite;
+        }
+        @keyframes cueDrop {
+            0%, 100% { transform: scaleY(0.35); transform-origin: top; opacity: 0.4; }
+            50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+        }
+        .section-eyebrow {
+            display: block;
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .section-title h2 {
+            font-size: 2.9rem;
+            text-transform: uppercase;
+        }
+        header.scrolled {
+            padding-top: 8px;
+            padding-bottom: 8px;
+            box-shadow: 0 6px 24px rgba(10, 25, 47, 0.16);
+        }
+        header.scrolled .logo-image {
+            height: 44px;
+        }
+        .logo-image {
+            transition: height 0.3s ease;
+        }
+        .service-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(10, 25, 47, 0.06);
+        }
+        .service-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .service-content p {
+            margin-bottom: 18px;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0;
+            background: var(--primary);
+            transition: width 0.45s ease;
+            z-index: 3;
+        }
+        .service-card:hover::before {
+            width: 100%;
+        }
+        .service-icon {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--dark);
+            color: var(--primary);
+            padding: 20px 24px;
+        }
+        .service-icon svg {
+            width: 32px;
+            height: 32px;
+            flex: none;
+        }
+        .service-number {
+            margin-left: auto;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            letter-spacing: 0.16em;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: auto;
+            align-self: flex-start;
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--secondary);
+            text-decoration: none;
+            border-bottom: 2px solid rgba(46, 204, 113, 0.35);
+            padding-bottom: 3px;
+            transition: color 0.25s ease, border-color 0.25s ease;
+        }
+        .service-link span {
+            transition: transform 0.25s ease;
+        }
+        .service-link:hover {
+            color: var(--primary-dark);
+            border-color: var(--primary);
+        }
+        .service-link:hover span {
+            transform: translateX(4px);
+        }
+        .contact-container {
+            max-width: 760px;
+            grid-template-columns: 1fr;
+        }
+        .projects-hero h1 {
+            text-transform: uppercase;
+        }
+        .process {
+            background: var(--dark);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .process::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 72px 72px;
+            pointer-events: none;
+        }
+        .process .section-title {
+            position: relative;
+            z-index: 2;
+        }
+        .process .section-title h2 {
+            color: #fff;
+        }
+        .process .section-title p {
+            color: rgba(255, 255, 255, 0.65);
+        }
+        .process-grid {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 28px;
+        }
+        .process-line {
+            position: absolute;
+            top: 27px;
+            left: 28px;
+            right: calc(25% - 49px);
+            height: 2px;
+            background: rgba(255, 255, 255, 0.14);
+            z-index: 1;
+        }
+        .process-line span {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--primary);
+            transition: width 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s;
+        }
+        .process.in-view .process-line span {
+            width: 100%;
+        }
+        .process-step {
+            position: relative;
+            z-index: 2;
+        }
+        .process-step h3 {
+            font-size: 1.5rem;
+            margin: 18px 0 10px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+        .process-step p {
+            color: rgba(255, 255, 255, 0.66);
+            font-size: 0.98rem;
+        }
+        .step-num {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            background: var(--dark);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            letter-spacing: 0.06em;
+            transition: border-color 0.4s ease;
+        }
+        .process.in-view .step-num {
+            border-color: var(--primary);
+        }
+        .call-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1500;
+            display: none;
+            grid-template-columns: 1fr 1fr;
+            background: var(--dark);
+            border-top: 2px solid var(--primary);
+        }
+        .call-bar a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 15px 10px;
+            color: #fff;
+            text-decoration: none;
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .call-bar a svg {
+            width: 18px;
+            height: 18px;
+        }
+        .call-bar a + a {
+            background: var(--primary);
+        }
+        @media (max-width: 1100px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 38px;
+            }
+            .hero {
+                min-height: 0;
+                padding: 56px 5% 64px;
+                text-align: center;
+            }
+            .hero-content {
+                max-width: 660px;
+                margin: 0 auto;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-photo {
+                width: 100%;
+                max-width: 660px;
+                margin: 0 auto;
+            }
+            .hero h1 {
+                font-size: 3.4rem;
+            }
+        }
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.1rem;
+            }
+            .process-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                row-gap: 40px;
+            }
+            .process-line {
+                display: none;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero {
+                margin-top: 130px;
+                height: auto;
+                padding: 34px 20px 52px;
+            }
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+            .section-title h2 {
+                font-size: 2.1rem;
+            }
+            .scroll-cue {
+                display: none;
+            }
+            .call-bar {
+                display: grid;
+            }
+            body {
+                padding-bottom: 58px;
+            }
+        }
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            header .nav-btn {
+                display: none;
+            }
+            .hero-actions .btn {
+                width: 100%;
+            }
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .process-line span {
+                transition: none;
+                width: 100%;
+            }
+            .scroll-cue span {
+                animation: none;
+            }
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -854,8 +1350,8 @@
         <nav>
             <ul>
                 <li><a href="#home" onclick="showPage('home'); return false;">Home</a></li>
+                <li><a href="#home" onclick="showPage('home'); document.querySelector('.services').scrollIntoView({behavior: 'smooth'}); return false;">Services</a></li>
                 <li><a href="#projects" onclick="showPage('projects'); return false;">Projects</a></li>
-                <li><a href="#contact" onclick="showPage('contact'); return false;">Contact Us</a></li>
             </ul>
         </nav>
         <a class="nav-btn" href="#contact" onclick="showPage('contact'); return false;">Contact Us</a>
@@ -863,15 +1359,26 @@
     <div id="homePage" class="page active">
         <main id="main-content">
             <section class="hero">
-                <div class="hero-content">
-                    <h1>Building Dreams, Crafting Quality</h1>
-                    <p>Professional construction services for residential, commercial, and industrial projects with excellence and precision.</p>
-                    <button class="btn btn-primary" onclick="document.getElementById('aboutSection').scrollIntoView({behavior: 'smooth'})">Learn More</button>
+                <div class="hero-inner">
+                    <div class="hero-content">
+                        <span class="hero-eyebrow">Family-owned &middot; Tukwila, WA</span>
+                        <h1>Built right.<br>Finished properly.</h1>
+                        <p>Residential and commercial remodeling, renovation and electrical work &mdash; measured, estimated and finished by the same family that answers the phone.</p>
+                        <div class="hero-actions">
+                            <a class="btn btn-primary" href="#contact" onclick="showPage('contact'); return false;">Get a Free Estimate</a>
+                            <a class="btn btn-ghost" href="#projects" onclick="showPage('projects'); return false;">See Our Work</a>
+                        </div>
+                    </div>
+                    <figure class="hero-photo">
+                        <img src="images/hero.jpg" alt="Finished kitchen remodel by HomeStead Remodeling" decoding="async">
+                        <figcaption>Recent project &middot; kitchen</figcaption>
+                    </figure>
                 </div>
             </section>
             
             <section class="section" id="aboutSection">
                 <div class="section-title">
+                    <span class="section-eyebrow">Who we are</span>
                     <h2>About Us</h2>
                     <p>Dedicated to quality</p>
                 </div>
@@ -889,45 +1396,84 @@
             </section>
             <section class="section services">
                 <div class="section-title">
+                    <span class="section-eyebrow">What we do</span>
                     <h2>Our Services</h2>
                     <p>Comprehensive construction solutions for every need</p>
                 </div>
                 <div class="services-grid">
                     <div class="service-card">
                         <div class="service-icon">
-                            🏢
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.6 12 3.3l9 7.3"/><path d="M5.4 9.6v11.1h13.2V9.6"/><path d="M10 20.7v-5.6h4v5.6"/></svg>
+                            <span class="service-number">01</span>
                         </div>
                         <div class="service-content">
                             <h3>Residential Construction</h3>
                             <p>Custom home building, renovations, and additions with personalized designs.</p>
+                            <a class="service-link" href="#contact" data-project="residential" onclick="startQuote('residential'); return false;">Start a quote <span aria-hidden="true">&rarr;</span></a>
                         </div>
                     </div>
                     <div class="service-card">
                         <div class="service-icon">
-                            🏭
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7.2" width="16" height="13.4" rx="1.2"/><path d="M7.4 10.6h2.5M13 10.6h2.5M18.2 10.6M7.4 14.2h2.5M13 14.2h2.5M18.2 14.2M10.4 20.6v-3.3h3.2v3.3"/><path d="M9.6 7.2V4.6h4.8v2.6"/></svg>
+                            <span class="service-number">02</span>
                         </div>
                         <div class="service-content">
                             <h3>Commercial Projects</h3>
                             <p>Office buildings, retail spaces, and commercial complex construction.</p>
+                            <a class="service-link" href="#contact" data-project="commercial" onclick="startQuote('commercial'); return false;">Start a quote <span aria-hidden="true">&rarr;</span></a>
                         </div>
                     </div>
                     <div class="service-card">
                         <div class="service-icon">
-                            🔧
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.6 3.4 20.6 9.4l-2.3 2.3-6-6z"/><path d="M11.8 8.5 3.4 16.9l3.7 3.7 8.4-8.4"/><path d="M3.2 20.8h4.4"/></svg>
+                            <span class="service-number">03</span>
                         </div>
                         <div class="service-content">
                             <h3>Renovation Services</h3>
                             <p>Complete renovation and remodeling services for existing structures.</p>
+                            <a class="service-link" href="#contact" data-project="renovation" onclick="startQuote('renovation'); return false;">Start a quote <span aria-hidden="true">&rarr;</span></a>
                         </div>
                     </div>
                     <div class="service-card">
                         <div class="service-icon">
-                            ⚡
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.4 2.6 5.6 13.6h5.2l-1.5 7.8 7.9-11.1h-5.2z"/></svg>
+                            <span class="service-number">04</span>
                         </div>
                         <div class="service-content">
                             <h3>Electrical</h3>
                             <p>Safe and reliable electrical installation, wiring, and maintenance services.</p>
+                            <a class="service-link" href="#contact" data-project="electric" onclick="startQuote('electric'); return false;">Start a quote <span aria-hidden="true">&rarr;</span></a>
                         </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section process" id="processSection">
+                <div class="section-title">
+                    <span class="section-eyebrow">How we work</span>
+                    <h2>From first call to final walkthrough</h2>
+                    <p>No mystery numbers and no disappearing crew.</p>
+                </div>
+                <div class="process-grid">
+                    <div class="process-line" aria-hidden="true"><span></span></div>
+                    <div class="process-step">
+                        <div class="step-num">01</div>
+                        <h3>Call or message</h3>
+                        <p>Tell us the room, the scope and roughly when you want it done. Photos help.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-num">02</div>
+                        <h3>Walkthrough</h3>
+                        <p>We visit, measure, and look at what is behind the walls before anyone quotes a price.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-num">03</div>
+                        <h3>Written estimate</h3>
+                        <p>A line-by-line price for labour and materials &mdash; not a number guessed over the phone.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-num">04</div>
+                        <h3>Build &amp; handover</h3>
+                        <p>We build, clean up each day, and walk the finished job with you before we pack up.</p>
                     </div>
                 </div>
             </section>
@@ -1338,6 +1884,23 @@
             }
         }
 
+        function startQuote(project) {
+            showPage('contact');
+            const select = document.getElementById('project');
+            if (select) {
+                const hasOption = Array.prototype.slice.call(select.options).some(function(option) {
+                    return option.value === project;
+                });
+                if (hasOption) select.value = project;
+            }
+            setTimeout(function() {
+                const form = document.getElementById('contactForm');
+                if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                const nameInput = document.getElementById('name');
+                if (nameInput) nameInput.focus({ preventScroll: true });
+            }, 140);
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
             setupEventListeners();
             initAnimations();
@@ -1365,6 +1928,9 @@
                 contactForm.addEventListener('submit', handleFormSubmit);
             }
             window.addEventListener('scroll', checkScroll, { passive: true });
+            window.addEventListener('scroll', updateHeaderState, { passive: true });
+            updateHeaderState();
+            initProcessAnimation();
             document.addEventListener('keydown', function(event) {
                 if (!lightboxEl || !lightboxEl.classList.contains('open')) return;
                 if (event.key === 'Escape') {
@@ -1631,6 +2197,30 @@
             });
         }
 
+        function updateHeaderState() {
+            const header = document.querySelector('header');
+            if (!header) return;
+            header.classList.toggle('scrolled', window.scrollY > 40);
+        }
+
+        function initProcessAnimation() {
+            const process = document.querySelector('.process');
+            if (!process) return;
+            if (!('IntersectionObserver' in window)) {
+                process.classList.add('in-view');
+                return;
+            }
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        process.classList.add('in-view');
+                        observer.disconnect();
+                    }
+                });
+            }, { threshold: 0.25 });
+            observer.observe(process);
+        }
+
         function isElementInViewport(el) {
             if (!el) return false;
 
@@ -1641,5 +2231,12 @@
             );
         }
     </script>
+    <div class="call-bar" aria-label="Quick contact">
+        <a href="tel:+12062946585">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2 1.4a12.5 12.5 0 0 0 5.3 5.3l1.4-2 4 1.6V17a3.5 3.5 0 0 1-3.8 3.5A16.5 16.5 0 0 1 1.5 7.3 3.5 3.5 0 0 1 5 3.5Z"/></svg>
+            Call us
+        </a>
+        <a href="#contact" onclick="showPage('contact'); return false;">Free estimate</a>
+    </div>
 </body>
 </html>
