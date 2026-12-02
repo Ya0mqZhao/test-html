@@ -120,7 +120,7 @@
         }
         .hero {
             height: 100vh;
-            background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.9)), url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.9)), url('images/hero.jpg');
             background-size: cover;
             background-position: center;
             display: flex;
@@ -257,7 +257,7 @@
         }
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 30px;
             max-width: 1200px;
             margin: 0 auto;
@@ -666,6 +666,9 @@
         @media (max-width: 1200px) {
             .gallery-grid {
                 column-count: 3;
+            }
+            .services-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
         @media (max-width: 768px) {
