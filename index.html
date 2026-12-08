@@ -1590,6 +1590,9 @@
             transform: none;
             margin-top: 6px;
         }
+        .gallery-item[hidden] {
+            display: none;
+        }
         .gallery-item.is-shown {
             animation: workIn 0.4s ease both;
         }
@@ -1608,7 +1611,21 @@
 
         /* Projects page header */
         .projects-hero {
+            position: relative;
             background: linear-gradient(rgba(6, 16, 31, 0.84), rgba(6, 16, 31, 0.92)), url('images/work/54-track-lighting.webp') center / cover no-repeat;
+        }
+        .projects-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            background: rgba(6, 16, 31, 0.3);
+            pointer-events: none;
+        }
+        .projects-hero-content {
+            position: relative;
+            z-index: 1;
         }
         .projects-hero .hero-eyebrow {
             justify-content: center;
@@ -1644,6 +1661,9 @@
         .form-control[aria-invalid="true"]:focus {
             border-color: #c0392b;
             box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+        }
+        .form-control[aria-invalid="true"]:focus-visible {
+            outline-color: #c0392b;
         }
         .form-group.has-error label {
             color: #8c1d18;
