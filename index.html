@@ -1,19 +1,31 @@
 <!DOCTYPE html>
 <!-- thank you for your interest in inspecting our work. If you know what you're doing please go directly to our github repository at: https://github.com/HomeStead-Remodeling/Page/blob/main/To_visitor.md I've left you a message there. Thank you -->
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
     <meta charset="UTF-8">
+    <script>document.documentElement.className = "js";</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HomeStead Remodeling</title>
-    <meta name="description" content="HomeStead Remodeling is a family-owned remodeling and construction company in Tukwila, WA. Residential, commercial, renovation, and electrical work.">
-    <meta name="theme-color" content="#2ecc71">
+    <title>HomeStead Remodeling | Remodeling &amp; Construction in Tukwila, WA</title>
+    <meta name="description" content="Family-owned remodeling and construction company in Tukwila, WA. Kitchens, baths, additions, decks, electrical and commercial build-outs, quoted in writing and finished by the same crew.">
+    <link rel="canonical" href="https://ya0mqzhao.github.io/test-html/">
+    <meta name="theme-color" content="#0a192f">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="HomeStead Remodeling">
-    <meta property="og:description" content="Family-owned remodeling and construction company in Tukwila, WA.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%232ecc71'/%3E%3Cpath d='M22 52 50 26l28 26v26a4 4 0 0 1-4 4H58V62H42v20H26a4 4 0 0 1-4-4Z' fill='%23ffffff'/%3E%3C/svg%3E">
+    <meta property="og:site_name" content="HomeStead Remodeling">
+    <meta property="og:title" content="HomeStead Remodeling | Tukwila, WA">
+    <meta property="og:description" content="Kitchens, baths, additions, decks and commercial build-outs in Tukwila, Washington. Free estimates from a family-owned crew.">
+    <meta property="og:url" content="https://ya0mqzhao.github.io/test-html/">
+    <meta property="og:image" content="https://ya0mqzhao.github.io/test-html/images/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HomeStead Remodeling crest on a navy background, Tukwila, Washington">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preload" as="image" href="images/hero.webp" fetchpriority="high">
     <style>
         * {
             margin: 0;
@@ -1341,21 +1353,632 @@
             }
         }
     </style>
+    <style>
+        /* ---------- Polish pass: header, mobile menu, work filters, form ---------- */
+        :root {
+            --header-h: 88px;
+            --line: rgba(10, 25, 47, 0.1);
+        }
+        html {
+            overflow-x: clip;
+        }
+        body {
+            overflow-x: clip;
+            max-width: 100%;
+        }
+        img, svg, video {
+            max-width: 100%;
+        }
+        h1, h2, h3, p, a, li {
+            overflow-wrap: break-word;
+        }
+        section[id] {
+            scroll-margin-top: calc(var(--header-h) + 8px);
+        }
+
+        /* Header keeps one height, so the page never shifts when it condenses */
+        header {
+            height: var(--header-h);
+            padding: 0 clamp(18px, 5vw, 60px);
+            gap: clamp(14px, 3vw, 36px);
+            flex-direction: row;
+            align-items: center;
+        }
+        header.scrolled {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: none;
+            text-decoration: none;
+        }
+        .brand-mark {
+            height: 46px;
+            width: auto;
+            transition: height 0.25s ease;
+        }
+        header.scrolled .brand-mark {
+            height: 39px;
+        }
+        .brand-name {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.5rem;
+            line-height: 0.95;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--secondary);
+        }
+        .brand-sub {
+            font-size: 0.58rem;
+            font-weight: 600;
+            letter-spacing: 0.17em;
+            color: var(--gray);
+        }
+        .primary-nav {
+            margin-left: auto;
+        }
+        .primary-nav ul {
+            gap: clamp(14px, 2.2vw, 30px);
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-cta {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.98rem;
+            font-weight: 600;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 3px;
+            white-space: nowrap;
+            transition: background-color 0.25s ease, transform 0.25s ease;
+        }
+        .header-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        .menu-toggle {
+            display: none;
+        }
+        .mobile-menu,
+        .menu-scrim {
+            display: none;
+        }
+
+        /* Work grid filters */
+        .work-controls {
+            position: sticky;
+            top: var(--header-h);
+            z-index: 40;
+            background: rgba(245, 245, 245, 0.96);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+            padding: 16px clamp(16px, 4vw, 40px) 14px;
+        }
+        .work-controls-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 18px;
+            justify-content: space-between;
+        }
+        .work-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .filter-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(10, 25, 47, 0.16);
+            background: #fff;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+        .filter-chip:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+        .filter-chip[aria-pressed="true"] {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: #fff;
+        }
+        .chip-count {
+            font-size: 0.72rem;
+            opacity: 0.55;
+        }
+        .filter-chip[aria-pressed="true"] .chip-count {
+            color: var(--primary);
+            opacity: 1;
+        }
+        .work-status {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        .work-status strong {
+            color: var(--secondary);
+        }
+        .work-empty {
+            max-width: 1400px;
+            margin: 40px auto 0;
+            padding: 0 20px;
+            color: var(--gray);
+        }
+
+        /* Gallery captions */
+        .gallery-item::after {
+            opacity: 1;
+            background: linear-gradient(to top, rgba(6, 16, 31, 0.88) 0%, rgba(6, 16, 31, 0.35) 38%, rgba(6, 16, 31, 0) 62%);
+        }
+        .gallery-item:hover::after,
+        .gallery-item:focus-visible::after {
+            opacity: 1;
+            background: linear-gradient(to top, rgba(6, 16, 31, 0.94) 0%, rgba(6, 16, 31, 0.55) 45%, rgba(6, 16, 31, 0.08) 72%);
+        }
+        .gallery-meta {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2;
+            padding: 14px 16px 15px;
+            text-align: left;
+            color: #fff;
+            pointer-events: none;
+        }
+        .gallery-tag {
+            display: block;
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            font-size: 0.62rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        .gallery-meta h3 {
+            margin: 0;
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            font-size: 1.12rem;
+            line-height: 1.1;
+            color: #fff;
+        }
+        .gallery-meta p {
+            margin: 0;
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(-4px);
+            overflow: hidden;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.8);
+            transition: max-height 0.3s ease, opacity 0.25s ease, transform 0.3s ease, margin 0.3s ease;
+        }
+        .gallery-item:hover .gallery-meta p,
+        .gallery-item:focus-visible .gallery-meta p {
+            max-height: 90px;
+            opacity: 1;
+            transform: none;
+            margin-top: 6px;
+        }
+        .gallery-item.is-shown {
+            animation: workIn 0.4s ease both;
+        }
+        @keyframes workIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: none; }
+        }
+        .lightbox-caption {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 1rem;
+            color: #fff;
+            opacity: 0.95;
+        }
+
+        /* Projects page header */
+        .projects-hero {
+            background: linear-gradient(rgba(6, 16, 31, 0.84), rgba(6, 16, 31, 0.92)), url('images/work/54-track-lighting.webp') center / cover no-repeat;
+        }
+        .projects-hero .hero-eyebrow {
+            justify-content: center;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+        #projectsPage {
+            padding-top: var(--header-h);
+        }
+        .projects-page {
+            margin-top: 0;
+            padding-bottom: 10px;
+        }
+        .hero {
+            margin-top: var(--header-h);
+        }
+
+        /* Form validation */
+        .field-error {
+            display: none;
+            margin: 7px 0 0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #b3261e;
+        }
+        .field-error.show {
+            display: block;
+        }
+        .form-control[aria-invalid="true"] {
+            border-color: #c0392b;
+            background: #fffafa;
+        }
+        .form-control[aria-invalid="true"]:focus {
+            border-color: #c0392b;
+            box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+        }
+        .form-group.has-error label {
+            color: #8c1d18;
+        }
+        .form-note {
+            margin: 0 0 18px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Footer brand lockup */
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .footer-logo-image {
+            height: 62px;
+            width: auto;
+        }
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 1.35rem;
+            line-height: 0.95;
+            letter-spacing: 0.05em;
+            color: #fff;
+        }
+        .footer-brand span {
+            font-size: 0.58rem;
+            font-weight: 600;
+            letter-spacing: 0.17em;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        /* Content stays visible if scripts never run */
+        html:not(.js) .about-text,
+        html:not(.js) .about-image,
+        html:not(.js) .service-card {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media (max-width: 980px) {
+            .primary-nav {
+                display: none;
+            }
+            .header-actions {
+                margin-left: auto;
+            }
+            .header-cta {
+                display: none;
+            }
+            header.scrolled .header-cta {
+                display: inline-flex;
+                padding: 9px 14px;
+                font-size: 0.86rem;
+            }
+            .menu-toggle {
+                display: inline-flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 5px;
+                width: 46px;
+                height: 46px;
+                padding: 0 11px;
+                border: 1px solid rgba(10, 25, 47, 0.16);
+                background: #fff;
+                border-radius: 3px;
+                cursor: pointer;
+                flex: none;
+            }
+            .menu-toggle span {
+                display: block;
+                height: 2px;
+                width: 100%;
+                background: var(--secondary);
+                transition: transform 0.25s ease, opacity 0.2s ease;
+            }
+            .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+            .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+                opacity: 0;
+            }
+            .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+            .mobile-menu {
+                display: block;
+                position: fixed;
+                top: var(--header-h);
+                left: 0;
+                right: 0;
+                z-index: 999;
+                background: var(--dark);
+                padding: 8px clamp(18px, 5vw, 32px) 26px;
+                border-top: 2px solid var(--primary);
+                box-shadow: 0 26px 50px rgba(4, 12, 24, 0.45);
+                visibility: hidden;
+                opacity: 0;
+                transform: translateY(-10px);
+                transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+                max-height: calc(100vh - var(--header-h));
+                overflow-y: auto;
+            }
+            .mobile-menu.is-open {
+                visibility: visible;
+                opacity: 1;
+                transform: none;
+            }
+            .mobile-menu nav {
+                display: flex;
+                flex-direction: column;
+            }
+            .mobile-menu nav a {
+                font-family: var(--font-display);
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                font-size: 1.5rem;
+                font-weight: 600;
+                color: #fff;
+                text-decoration: none;
+                padding: 15px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .mobile-menu nav a:hover,
+            .mobile-menu nav a:focus-visible {
+                color: var(--primary);
+            }
+            .mobile-menu-cta {
+                display: block;
+                text-align: center;
+                margin-top: 20px;
+            }
+            .mobile-menu-phone {
+                display: block;
+                text-align: center;
+                margin-top: 16px;
+                color: rgba(255, 255, 255, 0.72);
+                font-family: var(--font-display);
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                text-decoration: none;
+            }
+            .menu-scrim {
+                display: block;
+                position: fixed;
+                top: var(--header-h);
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 998;
+                background: rgba(4, 12, 24, 0.45);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.22s ease, visibility 0.22s;
+            }
+            .menu-scrim.is-open {
+                opacity: 1;
+                visibility: visible;
+            }
+            body.menu-open {
+                overflow: hidden;
+            }
+            .work-controls {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+            .work-status {
+                font-size: 0.82rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --header-h: 68px;
+            }
+            header {
+                padding: 0 16px;
+                gap: 12px;
+            }
+            .brand-mark {
+                height: 38px;
+            }
+            header.scrolled .brand-mark {
+                height: 34px;
+            }
+            .brand-name {
+                font-size: 1.24rem;
+            }
+            .brand-sub {
+                font-size: 0.52rem;
+            }
+            .filter-chip {
+                padding: 8px 13px;
+                font-size: 0.84rem;
+            }
+            .gallery-meta h3 {
+                font-size: 1rem;
+            }
+            .gallery-meta {
+                padding: 12px 13px 13px;
+            }
+            .footer-logo-image {
+                height: 54px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .brand-sub {
+                display: none;
+            }
+            .filter-chip {
+                font-size: 0.78rem;
+                padding: 7px 11px;
+            }
+        }
+
+        @media (hover: none) {
+            .gallery-item .gallery-meta p {
+                max-height: 90px;
+                opacity: 1;
+                transform: none;
+                margin-top: 5px;
+            }
+        }
+
+
+        /* ---- responsive guards ---- */
+        .brand {
+            min-width: 0;
+        }
+        .projects-hero {
+            height: auto;
+            min-height: 42vh;
+            padding: clamp(48px, 9vw, 84px) 20px;
+        }
+        .lightbox-line {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        @media (max-width: 640px) {
+            .work-controls-inner {
+                display: block;
+            }
+            .work-filters {
+                width: 100%;
+                max-width: 100%;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 6px;
+                scrollbar-width: none;
+            }
+            .work-filters::-webkit-scrollbar {
+                display: none;
+            }
+            .filter-chip {
+                flex: 0 0 auto;
+            }
+            .work-status {
+                margin-top: 6px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .projects-hero {
+                min-height: 0;
+                padding: 40px 18px 46px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header.scrolled .brand-name {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .gallery-item.is-shown {
+                animation: none;
+            }
+            .gallery-item,
+            .gallery-meta p {
+                transition: none;
+            }
+            .gallery-item:hover img,
+            .gallery-item:focus-visible img {
+                transform: none;
+            }
+            .mobile-menu,
+            .menu-scrim {
+                transition: none;
+            }
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <div class="logo">
-            <img src="https://i.ibb.co/y1FLsx6/image-removebg-preview.png" alt="Logo" class="logo-image" id="headerLogo">
-        </div>
-        <nav>
+    <header id="siteHeader">
+        <a class="brand" href="#home" onclick="showPage('home'); return false;" aria-label="HomeStead Remodeling, back to the top">
+            <img class="brand-mark" src="images/crest.png" alt="" width="171" height="88" decoding="async">
+            <span class="brand-name">HomeStead<span class="brand-sub">Remodeling &amp; Construction</span></span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
             <ul>
                 <li><a href="#home" onclick="showPage('home'); return false;">Home</a></li>
-                <li><a href="#home" onclick="showPage('home'); document.querySelector('.services').scrollIntoView({behavior: 'smooth'}); return false;">Services</a></li>
+                <li><a href="#services" onclick="jumpTo('services'); return false;">Services</a></li>
                 <li><a href="#projects" onclick="showPage('projects'); return false;">Projects</a></li>
+                <li><a href="#contact" onclick="showPage('contact'); return false;">Contact</a></li>
             </ul>
         </nav>
-        <a class="nav-btn" href="#contact" onclick="showPage('contact'); return false;">Contact Us</a>
+        <div class="header-actions">
+            <a class="header-cta" href="#contact" onclick="showPage('contact'); return false;">Free estimate</a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </header>
+    <div class="menu-scrim" id="menuScrim"></div>
+    <div class="mobile-menu" id="mobileMenu" aria-label="Site menu">
+        <nav aria-label="Mobile">
+            <a href="#home" onclick="showPage('home'); return false;">Home</a>
+            <a href="#services" onclick="jumpTo('services'); return false;">Services</a>
+            <a href="#projects" onclick="showPage('projects'); return false;">Projects</a>
+            <a href="#contact" onclick="showPage('contact'); return false;">Contact</a>
+        </nav>
+        <a class="btn btn-primary mobile-menu-cta" href="#contact" onclick="showPage('contact'); return false;">Get a free estimate</a>
+        <a class="mobile-menu-phone" href="tel:+12062946585">Call (206) 294-6585</a>
+    </div>
     <div id="homePage" class="page active">
         <main id="main-content">
             <section class="hero">
@@ -1370,7 +1993,7 @@
                         </div>
                     </div>
                     <figure class="hero-photo">
-                        <img src="images/hero.jpg" alt="Finished kitchen remodel by HomeStead Remodeling" decoding="async">
+                        <img src="images/hero.webp" width="1200" height="676" alt="Finished kitchen with white cabinets, quartz counters and a new sink" fetchpriority="high" decoding="async">
                         <figcaption>Recent project &middot; kitchen</figcaption>
                     </figure>
                 </div>
@@ -1390,11 +2013,11 @@
                         <p>From residential homes to commercial complexes, every project is approached with dedication to excellence.</p>
                     </div>
                     <div class="about-image">
-                        <img src="https://i.ibb.co/RGYkRDjb/36624fe449ebb6c971f0ad5113008452.png" alt="Construction Team">
+                        <img src="images/about.webp" width="700" height="395" alt="White kitchen with an island, quartz counters and new appliances" loading="lazy" decoding="async">
                     </div>
                 </div>
             </section>
-            <section class="section services">
+            <section class="section services" id="services">
                 <div class="section-title">
                     <span class="section-eyebrow">What we do</span>
                     <h2>Our Services</h2>
@@ -1489,7 +2112,7 @@
             <div class="footer-content">
                 <div class="footer-logo-section">
                     <div class="footer-logo">
-                        <img src="https://i.ibb.co/y1FLsx6/image-removebg-preview.png" alt="Logo" class="footer-logo-image" id="footerLogo">
+                        <img src="images/crest-light.png" alt="" class="footer-logo-image" width="171" height="88" loading="lazy" decoding="async"><span class="footer-brand">HomeStead<span>Remodeling &amp; Construction</span></span>
                     </div>
                     <p class="footer-about">Quality construction services for residential, commercial, and industrial projects with several years of experience.</p>
                 </div>
@@ -1521,200 +2144,416 @@
     <div id="projectsPage" class="page">
         <section class="projects-hero">
             <div class="projects-hero-content">
+                <span class="hero-eyebrow">Portfolio</span>
                 <h1>Our Project Portfolio</h1>
-                <p>Browse through our completed construction projects</p>
+                <p>Kitchens, baths, additions, decks and commercial build-outs &mdash; photos from jobs we finished ourselves.</p>
             </div>
         </section>
         <section class="projects-page">
-            <div class="projects-gallery">
-                <div class="gallery-grid">
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/vv4QwtCq/60aa3bc9d04521b8d339737433a015c7.png" alt="HomeStead Remodeling completed project 1" loading="lazy" decoding="async">
+            <div class="work-controls">
+                <div class="work-controls-inner">
+                    <div class="work-filters" role="group" aria-label="Filter projects by type">
+                        <button type="button" class="filter-chip" data-filter="all" data-label="All work" aria-pressed="true">All work <span class="chip-count">43</span></button>
+                        <button type="button" class="filter-chip" data-filter="kitchens" data-label="Kitchens" aria-pressed="false">Kitchens <span class="chip-count">5</span></button>
+                        <button type="button" class="filter-chip" data-filter="baths" data-label="Baths" aria-pressed="false">Baths <span class="chip-count">12</span></button>
+                        <button type="button" class="filter-chip" data-filter="rooms" data-label="Rooms" aria-pressed="false">Rooms <span class="chip-count">12</span></button>
+                        <button type="button" class="filter-chip" data-filter="exterior" data-label="Decks & exteriors" aria-pressed="false">Decks & exteriors <span class="chip-count">4</span></button>
+                        <button type="button" class="filter-chip" data-filter="commercial" data-label="Commercial" aria-pressed="false">Commercial <span class="chip-count">10</span></button>
                     </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/RGYkRDjb/36624fe449ebb6c971f0ad5113008452.png" alt="HomeStead Remodeling completed project 2" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/rDcwctD/6ddf7f1d7a173115cdca5330f693c838.png" alt="HomeStead Remodeling completed project 3" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/mVQCBWHz/65f8c7b9b62c1fecd83e05b30cd87493.png" alt="HomeStead Remodeling completed project 4" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/8nKMbFTn/debc7349749e0bf402fe2d47d89a0810.png" alt="HomeStead Remodeling completed project 5" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/8DKXmr8v/2ed19e68e6a9f463700bbd9777c74758.png" alt="HomeStead Remodeling completed project 6" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/qtq1MZg/a97a7d62590b1d86808e2611ff1608c3.png" alt="HomeStead Remodeling completed project 7" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/twqpL4d2/953eb6dd9670aff75c41f0d8cb4721d4.png" alt="HomeStead Remodeling completed project 8" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/5XFDNWGt/48ce8e95664cc361d76994373dd41c33.png" alt="HomeStead Remodeling completed project 9" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/RGfMCSV0/1eff75c8e954064f76cd06304bb66b7a.png" alt="HomeStead Remodeling completed project 10" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/Cs02pNvZ/90ec3d2bf5eac00da40b3df3f201255a.png" alt="HomeStead Remodeling completed project 11" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/Q3PYMg78/40ef0a52539f4e6293db56422eedb987.png" alt="HomeStead Remodeling completed project 12" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/TB11nbpf/b803f98a79e9e45625b65e74ce78f06b.png" alt="HomeStead Remodeling completed project 13" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/nNBJNXs2/f336cd1ea2d94bc978b458b6e6b42ba6.png" alt="HomeStead Remodeling completed project 14" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/k6SJZKPt/278d11dadf13ed2ccb1899428e1a9e65.png" alt="HomeStead Remodeling completed project 15" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/WNthXmyR/129f7f1fb59b795bccc8c0de9d179ee5.png" alt="HomeStead Remodeling completed project 16" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/yBYPGXNt/4b5278661a93bab808d2760cbf21dc47.png" alt="HomeStead Remodeling completed project 17" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/4wZMn6xw/09bfef6b347c90175367ad015c193374.png" alt="HomeStead Remodeling completed project 18" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/7JppD73M/9a29831f144c94c53200d38d75200d71.png" alt="HomeStead Remodeling completed project 19" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/v6x275NR/3828667263603e8c304252ff5329d3dc.png" alt="HomeStead Remodeling completed project 20" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/JWyM1jH9/d0a155799f009e1ac79a1108575d2893.png" alt="HomeStead Remodeling completed project 21" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/FkpndpwL/b81d18ab30fdae4444e4ce6beb869fad.png" alt="HomeStead Remodeling completed project 22" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/FkN3VdR4/b8d6edd4d76823870ab117918bdb8702.png" alt="HomeStead Remodeling completed project 23" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/mVSVMtSZ/4728c2ea2e70cb3a1a344c123820260d.png" alt="HomeStead Remodeling completed project 24" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/KcKPnzgc/d68a5e88298702b099adf9131a584be8.png" alt="HomeStead Remodeling completed project 25" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/gM3vm9XM/de62750986ffe450c7e71a221e5d72ab.png" alt="HomeStead Remodeling completed project 26" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/xt4vv9fY/6aba72634b2fb4fc6ebf3f90891273d0.png" alt="HomeStead Remodeling completed project 27" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/7Nr3tZhT/853606378302ad22a43d66d6ca6bfde5.png" alt="HomeStead Remodeling completed project 28" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/Cp1ms7Mk/df02dd7a25e7571a55b040c213e2df95.png" alt="HomeStead Remodeling completed project 29" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/Y7RqSV7n/6125bd03fae567a8c763a1a3ffdbd38e.png" alt="HomeStead Remodeling completed project 30" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/rGz4QCgd/ccf1b67786b1ae24a6cb9be5ffb01175.png" alt="HomeStead Remodeling completed project 31" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/SwGKcpvv/8d445f4a90a6bc231656f2505dda45ee.png" alt="HomeStead Remodeling completed project 32" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/nq64FnDk/f091085a7073cc484b075f292f463758.png" alt="HomeStead Remodeling completed project 33" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/Z11n23qh/0dc0447d8fc1a2de0c67a334fe9b011d.png" alt="HomeStead Remodeling completed project 34" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/9Hp5NZSz/f1518d9af9d49e456cc3e6676ea17e0e.png" alt="HomeStead Remodeling completed project 35" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/G48x7540/a1aef65ee0f8d32ebfb1bd2de67b240c.png" alt="HomeStead Remodeling completed project 36" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/0yr4hqtM/243077e32dbe16120f74b81d19901ab2.png" alt="HomeStead Remodeling completed project 37" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/v6XYYvfk/40bdc71e4c93e18aa7bc2bf11909b77a.png" alt="HomeStead Remodeling completed project 38" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/twj05Wv3/e52a1b2d0498d91f48f0a7be08b2bc8a.png" alt="HomeStead Remodeling completed project 39" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/qL9W57mc/14e9b7e07a48d382d84842ff897b1574.png" alt="HomeStead Remodeling completed project 40" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/rKBsP6sj/4958e9bf35f1d4698217624b42f161e3.png" alt="HomeStead Remodeling completed project 41" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/3YRhDFFb/a469cb7b652f8f495d87c3f6991e58af.png" alt="HomeStead Remodeling completed project 42" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/Xk6GZns4/3ed45d8a4ef9362376f501b309cf3cc7.png" alt="HomeStead Remodeling completed project 43" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/SXyFF94B/34269461e6b0dc2d5b941fa95674076b.png" alt="HomeStead Remodeling completed project 44" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/6RnZn0g0/3c46e00a4202484224f99b17301ca8dc.png" alt="HomeStead Remodeling completed project 45" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/k64YHjFS/3f0862f8ebe3c6e6d0cb718d4ba96c88.png" alt="HomeStead Remodeling completed project 46" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/j9v0mF9X/d4aaff5f1ed9610c26b30056ac4ede43.png" alt="HomeStead Remodeling completed project 47" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/Tx57H9qD/114c9990a1931692d8a39043961a232d.png" alt="HomeStead Remodeling completed project 48" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/v6Zg0WwP/236364863452f4ab450f088456226bc7.png" alt="HomeStead Remodeling completed project 49" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/JjbbF8HN/37250d5d315ad9d74f34b8c962cb984b.png" alt="HomeStead Remodeling completed project 50" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/KxSqgvXT/3fc14bd9631c18d0fd49ba06eeecafc1.png" alt="HomeStead Remodeling completed project 51" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/vxVDDxvP/268eed1d81d6b956e8db2a73babd9e59.png" alt="HomeStead Remodeling completed project 52" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/yFWntnRD/4be4e01f51eee450f4779c86de8e58d8.png" alt="HomeStead Remodeling completed project 53" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/W4fVJ58K/3b0168cf3a35ccd4d27098dad75fde68.png" alt="HomeStead Remodeling completed project 54" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/LXYDM9hR/f38847dc6b428e1ac3b36f7aefd37087.png" alt="HomeStead Remodeling completed project 55" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/Dg8MXVps/8ece8a07187ab8f5afc88b8dc6e3e18c.png" alt="HomeStead Remodeling completed project 56" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/CKZjNmqD/b55e99430efdaff2b210464d6a625f01.png" alt="HomeStead Remodeling completed project 57" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/kskcHJJH/047b4a8de895edb0b440d98516d7c546.png" alt="HomeStead Remodeling completed project 58" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/Q3BMtTyd/6f0d98881470fa627a39dec42a7b3da4.png" alt="HomeStead Remodeling completed project 59" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/N62DVC8P/7a40ca7b0a529a3fa7d310831cb76fd7.png" alt="HomeStead Remodeling completed project 60" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/My61147m/12e354699d4a02d62297c5090f237d00.png" alt="HomeStead Remodeling completed project 61" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://i.ibb.co/S7N25C7j/03c172624d2e01825c33e8ed6e008511.png" alt="HomeStead Remodeling completed project 62" loading="lazy" decoding="async">
-                    </div>
+                    <p class="work-status" id="workStatus" role="status" aria-live="polite">Showing all 43 photos</p>
                 </div>
+            </div>
+            <div class="projects-gallery">
+                <div class="gallery-grid" id="workGrid">
+                    <figure class="gallery-item" data-category="kitchens" data-title="Two-tone kitchen" data-line="Blue lower cabinets, white uppers and a fresh counter run." tabindex="0" role="button" aria-label="Open photo: Two-tone kitchen">
+                        <img src="images/work/05-two-tone-kitchen.webp" alt="Two-tone kitchen" width="340" height="544" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Kitchens</span>
+                            <h3>Two-tone kitchen</h3>
+                            <p>Blue lower cabinets, white uppers and a fresh counter run.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="baths" data-title="Glass shower and tile" data-line="Frameless glass, large-format tile and a new toilet." tabindex="0" role="button" aria-label="Open photo: Glass shower and tile">
+                        <img src="images/work/10-glass-shower-and-tile.webp" alt="Glass shower and tile" width="340" height="551" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Baths</span>
+                            <h3>Glass shower and tile</h3>
+                            <p>Frameless glass, large-format tile and a new toilet.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="rooms" data-title="Bedroom accent wall" data-line="Green accent wall with new trim and interior doors." tabindex="0" role="button" aria-label="Open photo: Bedroom accent wall">
+                        <img src="images/work/40-bedroom-accent-wall.webp" alt="Bedroom accent wall" width="477" height="270" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Rooms</span>
+                            <h3>Bedroom accent wall</h3>
+                            <p>Green accent wall with new trim and interior doors.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="commercial" data-title="Storefront" data-line="Brick, signage and lighting on the storefront." tabindex="0" role="button" aria-label="Open photo: Storefront">
+                        <img src="images/work/59-storefront.webp" alt="Storefront" width="423" height="324" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Commercial</span>
+                            <h3>Storefront</h3>
+                            <p>Brick, signage and lighting on the storefront.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="baths" data-title="Marble-look tile" data-line="Wall tile, a glass shower door and a new tub." tabindex="0" role="button" aria-label="Open photo: Marble-look tile">
+                        <img src="images/work/25-marble-look-tile.webp" alt="Marble-look tile" width="475" height="272" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Baths</span>
+                            <h3>Marble-look tile</h3>
+                            <p>Wall tile, a glass shower door and a new tub.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="kitchens" data-title="Appliance fit-out" data-line="Counters and a stainless refrigerator set into the run." tabindex="0" role="button" aria-label="Open photo: Appliance fit-out">
+                        <img src="images/work/27-appliance-fit-out.webp" alt="Appliance fit-out" width="476" height="268" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Kitchens</span>
+                            <h3>Appliance fit-out</h3>
+                            <p>Counters and a stainless refrigerator set into the run.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="rooms" data-title="Blue accent wall" data-line="Painted accent wall with a wood detail." tabindex="0" role="button" aria-label="Open photo: Blue accent wall">
+                        <img src="images/work/43-blue-accent-wall.webp" alt="Blue accent wall" width="340" height="593" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Rooms</span>
+                            <h3>Blue accent wall</h3>
+                            <p>Painted accent wall with a wood detail.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="commercial" data-title="Interior build-out" data-line="Walls, ceiling and lighting finished in a commercial space." tabindex="0" role="button" aria-label="Open photo: Interior build-out">
+                        <img src="images/work/19-interior-build-out.webp" alt="Interior build-out" width="474" height="271" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Commercial</span>
+                            <h3>Interior build-out</h3>
+                            <p>Walls, ceiling and lighting finished in a commercial space.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="commercial" data-title="Track lighting" data-line="Track lighting and ceiling work over a sales floor." tabindex="0" role="button" aria-label="Open photo: Track lighting">
+                        <img src="images/work/54-track-lighting.webp" alt="Track lighting" width="433" height="326" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Commercial</span>
+                            <h3>Track lighting</h3>
+                            <p>Track lighting and ceiling work over a sales floor.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="baths" data-title="Full bath" data-line="Tub, vanity, tile and lighting replaced together." tabindex="0" role="button" aria-label="Open photo: Full bath">
+                        <img src="images/work/33-full-bath.webp" alt="Full bath" width="340" height="566" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Baths</span>
+                            <h3>Full bath</h3>
+                            <p>Tub, vanity, tile and lighting replaced together.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="rooms" data-title="Living room" data-line="New flooring and paint, ready to furnish." tabindex="0" role="button" aria-label="Open photo: Living room">
+                        <img src="images/work/09-living-room.webp" alt="Living room" width="340" height="542" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Rooms</span>
+                            <h3>Living room</h3>
+                            <p>New flooring and paint, ready to furnish.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="kitchens" data-title="Sink and counter detail" data-line="Undermount sink, quartz top and new faucet." tabindex="0" role="button" aria-label="Open photo: Sink and counter detail">
+                        <img src="images/work/26-sink-and-counter-detail.webp" alt="Sink and counter detail" width="468" height="273" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Kitchens</span>
+                            <h3>Sink and counter detail</h3>
+                            <p>Undermount sink, quartz top and new faucet.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="baths" data-title="Waterproofing" data-line="Membrane and herringbone floor tile before the set." tabindex="0" role="button" aria-label="Open photo: Waterproofing">
+                        <img src="images/work/45-waterproofing.webp" alt="Waterproofing" width="340" height="600" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Baths</span>
+                            <h3>Waterproofing</h3>
+                            <p>Membrane and herringbone floor tile before the set.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="rooms" data-title="Room with new window" data-line="New window, trim and carpet." tabindex="0" role="button" aria-label="Open photo: Room with new window">
+                        <img src="images/work/15-room-with-new-window.webp" alt="Room with new window" width="340" height="591" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Rooms</span>
+                            <h3>Room with new window</h3>
+                            <p>New window, trim and carpet.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="commercial" data-title="Storefront, full height" data-line="Glazing, brick and signage finished." tabindex="0" role="button" aria-label="Open photo: Storefront, full height">
+                        <img src="images/work/61-storefront-full-height.webp" alt="Storefront, full height" width="423" height="599" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Commercial</span>
+                            <h3>Storefront, full height</h3>
+                            <p>Glazing, brick and signage finished.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="rooms" data-title="Stone accent wall" data-line="Stacked stone detail beside the entry." tabindex="0" role="button" aria-label="Open photo: Stone accent wall">
+                        <img src="images/work/17-stone-accent-wall.webp" alt="Stone accent wall" width="340" height="599" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Rooms</span>
+                            <h3>Stone accent wall</h3>
+                            <p>Stacked stone detail beside the entry.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="baths" data-title="Herringbone floor" data-line="Herringbone tile laid through the bath." tabindex="0" role="button" aria-label="Open photo: Herringbone floor">
+                        <img src="images/work/46-herringbone-floor.webp" alt="Herringbone floor" width="478" height="268" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Baths</span>
+                            <h3>Herringbone floor</h3>
+                            <p>Herringbone tile laid through the bath.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="kitchens" data-title="Kitchen and hallway" data-line="White cabinets, new counters and paint through the kitchen." tabindex="0" role="button" aria-label="Open photo: Kitchen and hallway">
+                        <img src="images/work/04-kitchen-and-hallway.webp" alt="Kitchen and hallway" width="340" height="557" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Kitchens</span>
+                            <h3>Kitchen and hallway</h3>
+                            <p>White cabinets, new counters and paint through the kitchen.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="rooms" data-title="Accent wall and lighting" data-line="Paint, outlets and fixtures finished." tabindex="0" role="button" aria-label="Open photo: Accent wall and lighting">
+                        <img src="images/work/41-accent-wall-and-lighting.webp" alt="Accent wall and lighting" width="476" height="268" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Rooms</span>
+                            <h3>Accent wall and lighting</h3>
+                            <p>Paint, outlets and fixtures finished.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="commercial" data-title="Counter and monitors" data-line="Counter build-out with monitors and wiring." tabindex="0" role="button" aria-label="Open photo: Counter and monitors">
+                        <img src="images/work/58-counter-and-monitors.webp" alt="Counter and monitors" width="340" height="449" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Commercial</span>
+                            <h3>Counter and monitors</h3>
+                            <p>Counter build-out with monitors and wiring.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="baths" data-title="Vanity and mirror light" data-line="New vanity, faucet and lighting over the sink." tabindex="0" role="button" aria-label="Open photo: Vanity and mirror light">
+                        <img src="images/work/07-vanity-and-mirror-light.webp" alt="Vanity and mirror light" width="340" height="568" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Baths</span>
+                            <h3>Vanity and mirror light</h3>
+                            <p>New vanity, faucet and lighting over the sink.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="rooms" data-title="Sliding door and blinds" data-line="New slider with vertical blinds." tabindex="0" role="button" aria-label="Open photo: Sliding door and blinds">
+                        <img src="images/work/20-sliding-door-and-blinds.webp" alt="Sliding door and blinds" width="476" height="268" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Rooms</span>
+                            <h3>Sliding door and blinds</h3>
+                            <p>New slider with vertical blinds.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="commercial" data-title="Retail interior" data-line="Ceiling, lighting and displays through the store." tabindex="0" role="button" aria-label="Open photo: Retail interior">
+                        <img src="images/work/62-retail-interior.webp" alt="Retail interior" width="480" height="480" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Commercial</span>
+                            <h3>Retail interior</h3>
+                            <p>Ceiling, lighting and displays through the store.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="baths" data-title="Tub surround" data-line="Cement board and tile around a new tub." tabindex="0" role="button" aria-label="Open photo: Tub surround">
+                        <img src="images/work/34-tub-surround.webp" alt="Tub surround" width="340" height="573" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Baths</span>
+                            <h3>Tub surround</h3>
+                            <p>Cement board and tile around a new tub.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="rooms" data-title="Room and new floor" data-line="Vinyl plank flooring and paint in an empty room." tabindex="0" role="button" aria-label="Open photo: Room and new floor">
+                        <img src="images/work/03-room-and-new-floor.webp" alt="Room and new floor" width="340" height="554" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Rooms</span>
+                            <h3>Room and new floor</h3>
+                            <p>Vinyl plank flooring and paint in an empty room.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="kitchens" data-title="Cabinet install, in progress" data-line="Base cabinets and wiring going in before the counters." tabindex="0" role="button" aria-label="Open photo: Cabinet install, in progress">
+                        <img src="images/work/37-cabinet-install-in-progress.webp" alt="Cabinet install, in progress" width="340" height="603" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Kitchens</span>
+                            <h3>Cabinet install, in progress</h3>
+                            <p>Base cabinets and wiring going in before the counters.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="baths" data-title="Tile and threshold" data-line="Pattern carried to the door with a clean edge." tabindex="0" role="button" aria-label="Open photo: Tile and threshold">
+                        <img src="images/work/47-tile-and-threshold.webp" alt="Tile and threshold" width="475" height="268" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Baths</span>
+                            <h3>Tile and threshold</h3>
+                            <p>Pattern carried to the door with a clean edge.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="rooms" data-title="Bedroom and closets" data-line="Mirrored closet doors and new flooring." tabindex="0" role="button" aria-label="Open photo: Bedroom and closets">
+                        <img src="images/work/08-bedroom-and-closets.webp" alt="Bedroom and closets" width="340" height="538" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Rooms</span>
+                            <h3>Bedroom and closets</h3>
+                            <p>Mirrored closet doors and new flooring.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="commercial" data-title="Retail ceiling" data-line="New ceiling grid and lighting in a retail space." tabindex="0" role="button" aria-label="Open photo: Retail ceiling">
+                        <img src="images/work/53-retail-ceiling.webp" alt="Retail ceiling" width="340" height="448" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Commercial</span>
+                            <h3>Retail ceiling</h3>
+                            <p>New ceiling grid and lighting in a retail space.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="baths" data-title="Shower rough-in" data-line="Valve and plumbing set before the walls close up." tabindex="0" role="button" aria-label="Open photo: Shower rough-in">
+                        <img src="images/work/35-shower-rough-in.webp" alt="Shower rough-in" width="340" height="563" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Baths</span>
+                            <h3>Shower rough-in</h3>
+                            <p>Valve and plumbing set before the walls close up.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="rooms" data-title="Bedroom repaint" data-line="Accent wall and door casing." tabindex="0" role="button" aria-label="Open photo: Bedroom repaint">
+                        <img src="images/work/42-bedroom-repaint.webp" alt="Bedroom repaint" width="474" height="269" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Rooms</span>
+                            <h3>Bedroom repaint</h3>
+                            <p>Accent wall and door casing.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="commercial" data-title="Ceiling and venting" data-line="Ducting, vent and lighting in a commercial space." tabindex="0" role="button" aria-label="Open photo: Ceiling and venting">
+                        <img src="images/work/52-ceiling-and-venting.webp" alt="Ceiling and venting" width="340" height="455" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Commercial</span>
+                            <h3>Ceiling and venting</h3>
+                            <p>Ducting, vent and lighting in a commercial space.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="baths" data-title="Powder room" data-line="New toilet, tile floor and fresh paint." tabindex="0" role="button" aria-label="Open photo: Powder room">
+                        <img src="images/work/18-powder-room.webp" alt="Powder room" width="340" height="579" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Baths</span>
+                            <h3>Powder room</h3>
+                            <p>New toilet, tile floor and fresh paint.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="rooms" data-title="Door and casing" data-line="New interior door hung and trimmed." tabindex="0" role="button" aria-label="Open photo: Door and casing">
+                        <img src="images/work/48-door-and-casing.webp" alt="Door and casing" width="340" height="600" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Rooms</span>
+                            <h3>Door and casing</h3>
+                            <p>New interior door hung and trimmed.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="exterior" data-title="Deck framing" data-line="Pressure-treated frame going down in the backyard." tabindex="0" role="button" aria-label="Open photo: Deck framing">
+                        <img src="images/work/30-deck-framing.webp" alt="Deck framing" width="340" height="583" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Decks & exteriors</span>
+                            <h3>Deck framing</h3>
+                            <p>Pressure-treated frame going down in the backyard.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="commercial" data-title="Sales floor ceiling" data-line="Ceiling work and screens over the counter." tabindex="0" role="button" aria-label="Open photo: Sales floor ceiling">
+                        <img src="images/work/57-sales-floor-ceiling.webp" alt="Sales floor ceiling" width="455" height="333" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Commercial</span>
+                            <h3>Sales floor ceiling</h3>
+                            <p>Ceiling work and screens over the counter.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="baths" data-title="Bathroom refit" data-line="New tile floor, door and trim." tabindex="0" role="button" aria-label="Open photo: Bathroom refit">
+                        <img src="images/work/24-bathroom-refit.webp" alt="Bathroom refit" width="474" height="272" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Baths</span>
+                            <h3>Bathroom refit</h3>
+                            <p>New tile floor, door and trim.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="rooms" data-title="Frosted glass door" data-line="Privacy door set into an existing frame." tabindex="0" role="button" aria-label="Open photo: Frosted glass door">
+                        <img src="images/work/49-frosted-glass-door.webp" alt="Frosted glass door" width="340" height="602" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Rooms</span>
+                            <h3>Frosted glass door</h3>
+                            <p>Privacy door set into an existing frame.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="exterior" data-title="Deck boards and rail" data-line="Decking cut in around the new frame." tabindex="0" role="button" aria-label="Open photo: Deck boards and rail">
+                        <img src="images/work/31-deck-boards-and-rail.webp" alt="Deck boards and rail" width="340" height="589" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Decks & exteriors</span>
+                            <h3>Deck boards and rail</h3>
+                            <p>Decking cut in around the new frame.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="commercial" data-title="Wall and camera" data-line="Wall finish, cooler and a security camera installed." tabindex="0" role="button" aria-label="Open photo: Wall and camera">
+                        <img src="images/work/55-wall-and-camera.webp" alt="Wall and camera" width="340" height="327" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Commercial</span>
+                            <h3>Wall and camera</h3>
+                            <p>Wall finish, cooler and a security camera installed.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="baths" data-title="Shower surround, in progress" data-line="Backer board and waterproofing ahead of tile." tabindex="0" role="button" aria-label="Open photo: Shower surround, in progress">
+                        <img src="images/work/36-shower-surround-in-progress.webp" alt="Shower surround, in progress" width="340" height="597" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Baths</span>
+                            <h3>Shower surround, in progress</h3>
+                            <p>Backer board and waterproofing ahead of tile.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="exterior" data-title="Exterior wall and window" data-line="Stucco repair and a replaced window." tabindex="0" role="button" aria-label="Open photo: Exterior wall and window">
+                        <img src="images/work/21-exterior-wall-and-window.webp" alt="Exterior wall and window" width="480" height="270" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Decks & exteriors</span>
+                            <h3>Exterior wall and window</h3>
+                            <p>Stucco repair and a replaced window.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-item" data-category="exterior" data-title="Backyard deck" data-line="Deck and railing set into the slope." tabindex="0" role="button" aria-label="Open photo: Backyard deck">
+                        <img src="images/work/32-backyard-deck.webp" alt="Backyard deck" width="340" height="552" loading="lazy" decoding="async">
+                        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-tag">Decks & exteriors</span>
+                            <h3>Backyard deck</h3>
+                            <p>Deck and railing set into the slope.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+                <p class="work-empty" id="workEmpty" hidden>No photos in this group yet &mdash; try another filter.</p>
             </div>
             <section class="cta-section">
                 <div class="cta-content">
@@ -1728,7 +2567,7 @@
             <div class="footer-content">
                 <div class="footer-logo-section">
                     <div class="footer-logo">
-                        <img src="https://i.ibb.co/y1FLsx6/image-removebg-preview.png" alt="Logo" class="footer-logo-image" id="footerLogo2">
+                        <img src="images/crest-light.png" alt="" class="footer-logo-image" width="171" height="88" loading="lazy" decoding="async"><span class="footer-brand">HomeStead<span>Remodeling &amp; Construction</span></span>
                     </div>
                     <p class="footer-about">Quality construction services for residential, commercial, and industrial projects with several years of experience.</p>
                 </div>
@@ -1758,7 +2597,7 @@
         </footer>
     </div>
     <div id="contactPage" class="page">
-        <section class="section" style="margin-top: 100px;">
+        <section class="section" style="margin-top: var(--header-h);">
             <div class="section-title">
                 <h2>Contact Us</h2>
                 <p>Get in touch with our team for your construction needs</p>
@@ -1771,26 +2610,30 @@
                         <p>Thank you for contacting us. We'll respond as soon as possible.</p>
                     </div>
                     <div class="form-error" id="errorMessage" role="alert" aria-live="assertive"></div>
-                    <form action="/api/contact" method="POST" id="contactForm">
+                    <form action="/api/contact" method="POST" id="contactForm" novalidate>
                         <div class="form-honeypot" aria-hidden="true">
                             <label for="company">Company</label>
                             <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
                         </div>
+                        <p class="form-note">No account, no obligation. We reply within one business day.</p>
                         <div class="form-group">
                             <label for="name">Full Name *</label>
-                            <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" autocomplete="name" maxlength="100" required>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" autocomplete="name" maxlength="100" required aria-describedby="nameError">
+                            <p class="field-error" id="nameError"></p>
                         </div>
                         <div class="form-group">
                             <label for="email">Email Address *</label>
-                            <input type="email" id="email" name="email" class="form-control" placeholder="your.email@example.com" autocomplete="email" maxlength="254" required>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="your.email@example.com" autocomplete="email" maxlength="254" required aria-describedby="emailError">
+                            <p class="field-error" id="emailError"></p>
                         </div>
                         <div class="form-group">
                             <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="(123) 456-7890" autocomplete="tel" maxlength="30">
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="(123) 456-7890" autocomplete="tel" maxlength="30" aria-describedby="phoneError">
+                            <p class="field-error" id="phoneError"></p>
                         </div>
                         <div class="form-group">
                             <label for="project">Project Type *</label>
-                            <select id="project" name="project" class="form-control" required>
+                            <select id="project" name="project" class="form-control" required aria-describedby="projectError">
                                 <option value="" disabled selected>Select a project type</option>
                                 <option value="residential">Residential Construction</option>
                                 <option value="commercial">Commercial Building</option>
@@ -1798,10 +2641,12 @@
                                 <option value="electric">Electrical</option>
                                 <option value="other">Other</option>
                             </select>
+                            <p class="field-error" id="projectError"></p>
                         </div>
                         <div class="form-group">
                             <label for="message">Your Message *</label>
-                            <textarea id="message" name="message" class="form-control" placeholder="Tell us about your project..." maxlength="5000" required></textarea>
+                            <textarea id="message" name="message" class="form-control" placeholder="Tell us about your project..." maxlength="5000" required aria-describedby="messageError"></textarea>
+                            <p class="field-error" id="messageError"></p>
                         </div>
                         <button type="submit" class="btn btn-primary" style="width: 100%;">
                             <span id="submitText">Send Message</span>
@@ -1816,7 +2661,7 @@
             <div class="footer-content">
                 <div class="footer-logo-section">
                     <div class="footer-logo">
-                        <img src="https://i.ibb.co/y1FLsx6/image-removebg-preview.png" alt="Logo" class="footer-logo-image" id="footerLogo3">
+                        <img src="images/crest-light.png" alt="" class="footer-logo-image" width="171" height="88" loading="lazy" decoding="async"><span class="footer-brand">HomeStead<span>Remodeling &amp; Construction</span></span>
                     </div>
                     <p class="footer-about">Quality construction services for residential, commercial, and industrial projects with several years of experience.</p>
                 </div>
@@ -1854,12 +2699,21 @@
         // empty to fall back to the local relay or a pre-filled mail draft.
         const MAIL_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyatLHcsLWhmsUoOmbvedmsb5pRRmeYQ_2zOWD714GmVqyQJk28jYsP66MPRl7e7c9C/exec';
         const PAGE_TITLES = {
-            home: 'HomeStead Remodeling',
+            home: 'HomeStead Remodeling | Remodeling & Construction in Tukwila, WA',
             projects: 'Projects | HomeStead Remodeling',
-            contact: 'Contact Us | HomeStead Remodeling'
+            contact: 'Contact & Free Estimate | HomeStead Remodeling'
         };
 
+        function prefersReducedMotion() {
+            return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
+
+        function scrollBehavior() {
+            return prefersReducedMotion() ? 'auto' : 'smooth';
+        }
+
         function showPage(pageId) {
+            closeMenu(false);
             document.querySelectorAll('.page').forEach(page => {
                 page.classList.remove('active');
             });
@@ -1869,9 +2723,6 @@
             }
             window.scrollTo(0, 0);
             setTimeout(initAnimations, 100);
-            if (pageId === 'projects') {
-                setTimeout(initGalleryImages, 300);
-            }
             if (PAGE_TITLES[pageId]) {
                 document.title = PAGE_TITLES[pageId];
             }
@@ -1881,6 +2732,21 @@
                 } catch (error) {
                     /* ignore: file:// and some embedded contexts block history updates */
                 }
+            }
+        }
+
+        /* Jump to a section of the home page from any page. */
+        function jumpTo(sectionId) {
+            const target = document.getElementById(sectionId);
+            if (!target) return;
+            const onHome = document.getElementById('homePage').classList.contains('active');
+            if (!onHome) {
+                showPage('home');
+                setTimeout(function() {
+                    target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+                }, 80);
+            } else {
+                target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
             }
         }
 
@@ -1895,88 +2761,159 @@
             }
             setTimeout(function() {
                 const form = document.getElementById('contactForm');
-                if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                if (form) form.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
                 const nameInput = document.getElementById('name');
                 if (nameInput) nameInput.focus({ preventScroll: true });
             }, 140);
         }
 
-        document.addEventListener('DOMContentLoaded', function() {
-            setupEventListeners();
-            initAnimations();
-            document.querySelectorAll('.copyright-year').forEach(function(el) {
-                el.textContent = new Date().getFullYear();
-            });
-            const initialPage = (window.location.hash || '').replace('#', '');
-            if (PAGE_TITLES[initialPage]) {
-                showPage(initialPage);
-            }
-            window.addEventListener('hashchange', function() {
-                const pageId = (window.location.hash || '').replace('#', '');
-                if (PAGE_TITLES[pageId]) {
-                    showPage(pageId);
-                }
-            });
-            if (document.getElementById('projectsPage').classList.contains('active')) {
-                setTimeout(initGalleryImages, 300);
-            }
-        });
+        /* ---------- Mobile menu ---------- */
+        let menuReturnFocus = null;
 
-        function setupEventListeners() {
-            const contactForm = document.getElementById('contactForm');
-            if (contactForm) {
-                contactForm.addEventListener('submit', handleFormSubmit);
+        function menuElements() {
+            return {
+                menu: document.getElementById('mobileMenu'),
+                button: document.getElementById('menuToggle'),
+                scrim: document.getElementById('menuScrim')
+            };
+        }
+
+        function openMenu() {
+            const parts = menuElements();
+            if (!parts.menu || !parts.button) return;
+            menuReturnFocus = document.activeElement;
+            parts.menu.classList.add('is-open');
+            if (parts.scrim) parts.scrim.classList.add('is-open');
+            parts.button.setAttribute('aria-expanded', 'true');
+            parts.button.setAttribute('aria-label', 'Close menu');
+            document.body.classList.add('menu-open');
+            const first = parts.menu.querySelector('a');
+            if (first) first.focus({ preventScroll: true });
+        }
+
+        function closeMenu(returnFocus) {
+            const parts = menuElements();
+            if (!parts.menu || !parts.menu.classList.contains('is-open')) return;
+            parts.menu.classList.remove('is-open');
+            if (parts.scrim) parts.scrim.classList.remove('is-open');
+            if (parts.button) {
+                parts.button.setAttribute('aria-expanded', 'false');
+                parts.button.setAttribute('aria-label', 'Open menu');
             }
-            window.addEventListener('scroll', checkScroll, { passive: true });
-            window.addEventListener('scroll', updateHeaderState, { passive: true });
-            updateHeaderState();
-            initProcessAnimation();
-            document.addEventListener('keydown', function(event) {
-                if (!lightboxEl || !lightboxEl.classList.contains('open')) return;
-                if (event.key === 'Escape') {
-                    closeLightbox();
-                } else if (event.key === 'ArrowLeft') {
-                    stepLightbox(-1);
-                } else if (event.key === 'ArrowRight') {
-                    stepLightbox(1);
+            document.body.classList.remove('menu-open');
+            if (returnFocus && menuReturnFocus && typeof menuReturnFocus.focus === 'function') {
+                menuReturnFocus.focus();
+            }
+        }
+
+        function setupMenu() {
+            const parts = menuElements();
+            if (!parts.menu || !parts.button) return;
+            parts.button.addEventListener('click', function() {
+                if (parts.menu.classList.contains('is-open')) {
+                    closeMenu(true);
+                } else {
+                    openMenu();
                 }
+            });
+            if (parts.scrim) parts.scrim.addEventListener('click', function() {
+                closeMenu(true);
+            });
+            document.addEventListener('keydown', function(event) {
+                if (!parts.menu.classList.contains('is-open')) return;
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    closeMenu(true);
+                    return;
+                }
+                if (event.key !== 'Tab') return;
+                const focusables = [parts.button].concat(
+                    Array.prototype.slice.call(parts.menu.querySelectorAll('a[href]'))
+                );
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            });
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 980) closeMenu(false);
             });
         }
 
-        let galleryImages = [];
+        /* ---------- Project filters and photo viewer ---------- */
         let lightboxEl = null;
         let lightboxIndex = 0;
         let lightboxReturnFocus = null;
 
-        function initGalleryImages() {
-            const grid = document.querySelector('.gallery-grid');
-            if (!grid || grid.dataset.galleryReady) return;
-            galleryImages = Array.prototype.slice.call(grid.querySelectorAll('.gallery-item img'));
-            const total = galleryImages.length;
-            galleryImages.forEach(function(img, index) {
-                img.loading = 'lazy';
-                img.decoding = 'async';
-                const item = img.closest('.gallery-item');
-                if (!item) return;
-                item.tabIndex = 0;
-                item.setAttribute('role', 'button');
-                item.setAttribute('aria-label', 'View project photo ' + (index + 1) + ' of ' + total);
-                const badge = document.createElement('span');
-                badge.className = 'gallery-zoom';
-                badge.setAttribute('aria-hidden', 'true');
-                badge.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>';
-                item.appendChild(badge);
-                item.addEventListener('click', function() {
-                    openLightbox(index);
-                });
-                item.addEventListener('keydown', function(event) {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        openLightbox(index);
-                    }
+        function workItems() {
+            return Array.prototype.slice.call(document.querySelectorAll('#workGrid .gallery-item'));
+        }
+
+        function visibleWorkItems() {
+            return workItems().filter(function(item) {
+                return !item.hidden;
+            });
+        }
+
+        function setupWorkFilters() {
+            const chips = Array.prototype.slice.call(document.querySelectorAll('.filter-chip'));
+            if (!chips.length) return;
+            chips.forEach(function(chip) {
+                chip.addEventListener('click', function() {
+                    applyFilter(chip.getAttribute('data-filter'));
                 });
             });
-            grid.dataset.galleryReady = 'true';
+            applyFilter('all');
+            const grid = document.getElementById('workGrid');
+            if (grid) {
+                grid.addEventListener('click', function(event) {
+                    const item = event.target.closest('.gallery-item');
+                    if (item) openLightbox(item);
+                });
+                grid.addEventListener('keydown', function(event) {
+                    if (event.key !== 'Enter' && event.key !== ' ') return;
+                    const item = event.target.closest('.gallery-item');
+                    if (!item) return;
+                    event.preventDefault();
+                    openLightbox(item);
+                });
+            }
+        }
+
+        function applyFilter(filter) {
+            const items = workItems();
+            const chips = Array.prototype.slice.call(document.querySelectorAll('.filter-chip'));
+            let shown = 0;
+            let label = 'All work';
+            items.forEach(function(item) {
+                const match = filter === 'all' || item.getAttribute('data-category') === filter;
+                item.hidden = !match;
+                item.classList.remove('is-shown');
+                if (match) {
+                    shown++;
+                    // restart the small entrance animation
+                    void item.offsetWidth;
+                    item.classList.add('is-shown');
+                }
+            });
+            chips.forEach(function(chip) {
+                const active = chip.getAttribute('data-filter') === filter;
+                chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+                if (active) label = chip.getAttribute('data-label') || label;
+            });
+            const status = document.getElementById('workStatus');
+            if (status) {
+                status.textContent = filter === 'all'
+                    ? 'Showing all ' + shown + ' photos'
+                    : shown + ' photos in ' + label;
+            }
+            const empty = document.getElementById('workEmpty');
+            if (empty) empty.hidden = shown !== 0;
         }
 
         function buildLightbox() {
@@ -1991,7 +2928,7 @@
                 '<button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous photo">&#10094;</button>' +
                 '<img alt="" decoding="async">' +
                 '<button type="button" class="lightbox-btn lightbox-next" aria-label="Next photo">&#10095;</button>' +
-                '<div class="lightbox-footer"><span class="lightbox-count"></span><span class="lightbox-caption"></span></div>';
+                '<div class="lightbox-footer"><span class="lightbox-count"></span><span class="lightbox-caption"></span><span class="lightbox-line"></span></div>';
             box.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
             box.querySelector('.lightbox-prev').addEventListener('click', function() {
                 stepLightbox(-1);
@@ -2007,8 +2944,10 @@
             return box;
         }
 
-        function openLightbox(index) {
-            if (!galleryImages.length) return;
+        function openLightbox(item) {
+            const list = visibleWorkItems();
+            const index = list.indexOf(item);
+            if (index < 0) return;
             const box = buildLightbox();
             lightboxReturnFocus = document.activeElement;
             lightboxIndex = index;
@@ -2019,24 +2958,30 @@
         }
 
         function renderLightbox() {
-            const source = galleryImages[lightboxIndex];
-            if (!lightboxEl || !source) return;
+            const list = visibleWorkItems();
+            const item = list[lightboxIndex];
+            if (!lightboxEl || !item) return;
             const image = lightboxEl.querySelector('img');
+            const source = item.querySelector('img');
+            const title = item.getAttribute('data-title') || 'Recent project';
+            const line = item.getAttribute('data-line') || '';
             image.src = source.currentSrc || source.src;
-            image.alt = source.alt || 'HomeStead Remodeling project photo';
+            image.alt = source.alt || title;
             lightboxEl.querySelector('.lightbox-count').textContent =
-                (lightboxIndex + 1) + ' / ' + galleryImages.length;
-            lightboxEl.querySelector('.lightbox-caption').textContent = image.alt;
-            [lightboxIndex - 1, lightboxIndex + 1].forEach(function(neighbour) {
-                if (neighbour < 0 || neighbour >= galleryImages.length) return;
+                (lightboxIndex + 1) + ' / ' + list.length;
+            lightboxEl.querySelector('.lightbox-caption').textContent = title;
+            lightboxEl.querySelector('.lightbox-line').textContent = line;
+            [list[lightboxIndex - 1], list[lightboxIndex + 1]].forEach(function(neighbour) {
+                if (!neighbour) return;
                 const preload = new Image();
-                preload.src = galleryImages[neighbour].src;
+                preload.src = neighbour.querySelector('img').src;
             });
         }
 
         function stepLightbox(direction) {
-            if (!lightboxEl || !galleryImages.length) return;
-            lightboxIndex = (lightboxIndex + direction + galleryImages.length) % galleryImages.length;
+            const list = visibleWorkItems();
+            if (!lightboxEl || !list.length) return;
+            lightboxIndex = (lightboxIndex + direction + list.length) % list.length;
             renderLightbox();
         }
 
@@ -2047,6 +2992,132 @@
             if (lightboxReturnFocus && typeof lightboxReturnFocus.focus === 'function') {
                 lightboxReturnFocus.focus();
             }
+        }
+
+        /* ---------- Contact form ---------- */
+        const DRAFT_KEY = 'homestead-quote-draft';
+
+        const VALIDATORS = {
+            name: function(value) {
+                return value.trim() ? '' : 'Please tell us your name.';
+            },
+            email: function(value) {
+                if (!value.trim()) return 'Please add an email address so we can reply.';
+                return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim())
+                    ? ''
+                    : 'That email address looks incomplete — check for a missing @ or dot.';
+            },
+            phone: function(value) {
+                if (!value.trim()) return '';
+                return /^[0-9+()\-.\s]{7,}$/.test(value)
+                    ? ''
+                    : 'Phone numbers can only hold digits, spaces and + ( ) -.';
+            },
+            project: function(value) {
+                return value ? '' : 'Choose the closest project type.';
+            },
+            message: function(value) {
+                if (!value.trim()) return 'Tell us a little about the project.';
+                return value.trim().length >= 10
+                    ? ''
+                    : 'A few more words would help — the rooms, the size or the timing.';
+            }
+        };
+
+        function formField(name) {
+            return document.querySelector('#contactForm [name="' + name + '"]');
+        }
+
+        function setFieldError(name, message) {
+            const field = formField(name);
+            const box = document.getElementById(name + 'Error');
+            if (!field || !box) return;
+            box.textContent = message || '';
+            box.classList.toggle('show', !!message);
+            field.setAttribute('aria-invalid', message ? 'true' : 'false');
+            const group = field.closest('.form-group');
+            if (group) group.classList.toggle('has-error', !!message);
+        }
+
+        function validateForm() {
+            let firstInvalid = null;
+            Object.keys(VALIDATORS).forEach(function(name) {
+                const field = formField(name);
+                if (!field) return;
+                const message = VALIDATORS[name](field.value || '');
+                setFieldError(name, message);
+                if (message && !firstInvalid) firstInvalid = field;
+            });
+            if (firstInvalid) {
+                firstInvalid.focus({ preventScroll: true });
+                firstInvalid.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
+            }
+            return !firstInvalid;
+        }
+
+        function saveDraft() {
+            try {
+                const draft = {};
+                Object.keys(VALIDATORS).forEach(function(name) {
+                    const field = formField(name);
+                    if (field) draft[name] = field.value;
+                });
+                window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+            } catch (error) {
+                /* storage can be unavailable; typing still works */
+            }
+        }
+
+        function restoreDraft() {
+            let draft = null;
+            try {
+                draft = JSON.parse(window.sessionStorage.getItem(DRAFT_KEY) || 'null');
+            } catch (error) {
+                draft = null;
+            }
+            if (!draft) return;
+            Object.keys(VALIDATORS).forEach(function(name) {
+                const field = formField(name);
+                if (field && typeof draft[name] === 'string' && draft[name]) {
+                    field.value = draft[name];
+                }
+            });
+        }
+
+        function clearDraft() {
+            try {
+                window.sessionStorage.removeItem(DRAFT_KEY);
+            } catch (error) {
+                /* ignore */
+            }
+        }
+
+        function setupForm() {
+            const form = document.getElementById('contactForm');
+            if (!form) return;
+            form.addEventListener('submit', handleFormSubmit);
+            restoreDraft();
+            let draftTimer = null;
+            function queueDraftSave() {
+                clearTimeout(draftTimer);
+                draftTimer = setTimeout(saveDraft, 250);
+            }
+            form.addEventListener('input', function(event) {
+                const field = event.target;
+                if (!field.name || !VALIDATORS[field.name]) return;
+                if (field.getAttribute('aria-invalid') === 'true') {
+                    setFieldError(field.name, VALIDATORS[field.name](field.value || ''));
+                }
+                queueDraftSave();
+            });
+            form.addEventListener('change', queueDraftSave);
+            form.addEventListener('focusout', function(event) {
+                const field = event.target;
+                if (!field.name || !VALIDATORS[field.name]) return;
+                const message = VALIDATORS[field.name](field.value || '');
+                const touched = field.value || field.getAttribute('aria-invalid') === 'true';
+                if (touched) setFieldError(field.name, message);
+            });
         }
 
         function readFormValues() {
@@ -2093,7 +3164,7 @@
             link.textContent = linkText || 'Send it as an email instead';
             box.appendChild(link);
             box.classList.add('show');
-            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            box.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
         }
 
         /* Static hosting (GitHub Pages) has no /api/contact, so hand the
@@ -2111,8 +3182,12 @@
             const successMessage = document.getElementById('successMessage');
             if (!successMessage) return;
             successMessage.classList.add('show');
-            successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            successMessage.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
             form.reset();
+            Object.keys(VALIDATORS).forEach(function(name) {
+                setFieldError(name, '');
+            });
+            clearDraft();
             setTimeout(function() {
                 successMessage.classList.remove('show');
             }, 10000);
@@ -2121,12 +3196,13 @@
         async function handleFormSubmit(e) {
             e.preventDefault();
             const form = e.target;
+            hideFormError();
+            if (!validateForm()) return;
             const values = readFormValues();
             const submitText = document.getElementById('submitText');
             const loadingSpinner = document.getElementById('loadingSpinner');
             const successMessage = document.getElementById('successMessage');
 
-            hideFormError();
             if (successMessage) successMessage.classList.remove('show');
             if (submitText) submitText.style.display = 'none';
             if (loadingSpinner) loadingSpinner.style.display = 'block';
@@ -2230,6 +3306,40 @@
                 rect.bottom >= 0
             );
         }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setupForm();
+            setupMenu();
+            setupWorkFilters();
+            window.addEventListener('scroll', checkScroll, { passive: true });
+            window.addEventListener('scroll', updateHeaderState, { passive: true });
+            updateHeaderState();
+            initAnimations();
+            initProcessAnimation();
+            document.querySelectorAll('.copyright-year').forEach(function(el) {
+                el.textContent = new Date().getFullYear();
+            });
+            document.addEventListener('keydown', function(event) {
+                if (!lightboxEl || !lightboxEl.classList.contains('open')) return;
+                if (event.key === 'Escape') {
+                    closeLightbox();
+                } else if (event.key === 'ArrowLeft') {
+                    stepLightbox(-1);
+                } else if (event.key === 'ArrowRight') {
+                    stepLightbox(1);
+                }
+            });
+            const initialPage = (window.location.hash || '').replace('#', '');
+            if (PAGE_TITLES[initialPage]) {
+                showPage(initialPage);
+            }
+            window.addEventListener('hashchange', function() {
+                const pageId = (window.location.hash || '').replace('#', '');
+                if (PAGE_TITLES[pageId]) {
+                    showPage(pageId);
+                }
+            });
+        });
     </script>
     <div class="call-bar" aria-label="Quick contact">
         <a href="tel:+12062946585">
